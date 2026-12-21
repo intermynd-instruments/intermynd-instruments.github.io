@@ -30,7 +30,13 @@ const ROOT_IMAGES = [
   "pd12-closeup-white.jpg",
 ];
 
-const MEDIA = ["img/ds8-slicer.jpg", "img/psvita-jungle.jpg", "img/vid.mp4", "img/vid.webm"];
+const MEDIA = [
+  "img/ds8-slicer.jpg",
+  "img/psvita-jungle.jpg",
+  "img/vid.mp4",
+  "img/vid.webm",
+  "img/ems.png",
+];
 
 const JETBRAINS_MONO =
   "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2";

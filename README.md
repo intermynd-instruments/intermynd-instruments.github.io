@@ -1,7 +1,7 @@
 # Intermynd Instruments
 
-The public-facing site for Intermynd Instruments: a project catalog featuring DS-8 Drumstream,
-Trackspace, Polydeck, and Kaiser-1, plus five versions of the DS-8 manual.
+The Intermynd Instruments catalog features DS-8 Drumstream, Trackspace, Polydeck, and a preview of
+EMS (Electro Music System) for Mac. The site also hosts five versions of the DS-8 manual.
 
 Served from GitHub Pages behind Cloudflare at
 [https://intermynd-instruments.com](https://intermynd-instruments.com).
@@ -29,8 +29,11 @@ via `@fontsource-variable`, the Intermynd branding TTF family) — no Google Fon
 CDN at runtime.
 
 Only files listed as passthrough copies reach the published site (CNAME, logos, fonts, the five root
-images, and four media files), so `.DS_Store`, unused fonts, and the 23 MB of unreferenced brand
+images, and selected media), so `.DS_Store`, unused fonts, and the 23 MB of unreferenced brand
 wallpapers never get published. See the commented wallpaper line in `eleventy.config.js`.
+
+The EMS preview at `/#ems` uses the workspace screenshot (`img/ems.png`). The **Watch demo** link
+loads the YouTube player on demand and opens YouTube directly when JavaScript is disabled.
 
 ## Layout
 

@@ -1,11 +1,9 @@
 ---json
 {
   "title": "Intermynd Instruments — Workflow-first musical instruments",
-  "description": "Workflow-first instruments and tools for the connected mind. Explore DS-8 Drumstream for PS Vita, Trackspace for music collaboration, and upcoming hardware.",
+  "description": "Explore DS-8 Drumstream for PS Vita, share music with Trackspace, and preview the Polydeck MIDI controller and EMS (Electro Music System) for Mac.",
   "ogTitle": "Intermynd Instruments — Workflow-first instruments",
-  "ogDescription": "Explore DS-8 Drumstream, Trackspace, and the workflow-first approach behind Intermynd Instruments.",
   "twitterTitle": "Intermynd Instruments — Workflow-first instruments",
-  "twitterDescription": "Explore DS-8 Drumstream, Trackspace, and the workflow-first approach behind Intermynd Instruments.",
   "permalink": "/index.html",
   "reveal": true,
   "navLinks": [
@@ -85,12 +83,16 @@
           Workflow-first instruments for the connected mind.
         </p>
         <p class="text-sm sm:text-base text-[#b4b4b4] max-w-xl mb-12 leading-relaxed">
-          Make music with DS-8, keep versions and feedback together with Trackspace, and preview our upcoming hardware instruments.
+          Make beats on PS Vita with DS-8, preview EMS for Mac, and share tracks for feedback with Trackspace.
         </p>
         <div class="flex flex-wrap gap-4">
           <a href="/ds8.html" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-black font-semibold rounded-full hover:bg-[#b4b4b4] transition-colors text-sm">
             Explore DS-8
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#ems" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#b4b4b4] text-white hover:border-white transition-colors text-sm font-semibold">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2v12l11-6z"/></svg>
+            Preview EMS
           </a>
           <a href="#approach" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#b4b4b4] text-white hover:border-white hover:text-white transition-all text-sm font-semibold">
             Our approach
@@ -108,7 +110,7 @@
       </p>
       <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-3 text-black">Instruments and tools for your next track.</h2>
       <p class="text-black max-w-2xl leading-relaxed text-sm sm:text-base">
-        Explore DS-8 Drumstream and Trackspace, or preview the hardware instruments currently in development.
+        Explore DS-8 Drumstream and Trackspace, get a first look at Polydeck, and watch EMS in action.
       </p>
     </div>
 
@@ -157,7 +159,7 @@
           </div>
         </div>
         <!-- Polydeck -->
-        <div class="group polydeck-group">
+        <div id="polydeck" class="group polydeck-group scroll-mt-16">
           <div class="aspect-square flex items-center justify-center bg-[#dfdfdf] p-6 sm:p-8 lg:p-10 relative overflow-hidden">
             <img src="/pd12-top.jpeg" alt="Polydeck" class="polydeck-top w-full h-full object-contain transition-opacity duration-300 group-hover:opacity-0">
             <img src="/pd12-closeup.jpeg" alt="Polydeck closeup" class="polydeck-closeup absolute inset-0 w-full h-full object-contain p-4 sm:p-5 lg:p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
@@ -183,26 +185,40 @@
             </div>
           </div>
         </div>
-        <!-- Kaiser-1 -->
-        <div>
-          <div class="aspect-square flex items-center justify-center">
-            <span class="text-7xl sm:text-8xl lg:text-7xl xl:text-9xl font-black text-[#b4b4b4] tracking-tight select-none">K-1</span>
-          </div>
-          <div class="border-t border-[#b4b4b4]"></div>
+        <!-- EMS -->
+        <article id="ems" aria-labelledby="ems-title" class="scroll-mt-16">
+          <a href="/img/ems.png" class="group aspect-square flex items-center justify-center overflow-hidden bg-[#09090b] px-4 cursor-zoom-in" aria-label="View the EMS workspace at full size">
+            <img src="/img/ems.png" alt="EMS phrase sequencer with the Machine bass synth selected in the Undertow scene" width="2880" height="1760" loading="lazy" class="w-full h-auto transition-transform duration-300 motion-safe:group-hover:scale-150">
+          </a>
           <div class="p-6 sm:p-8 lg:p-10">
-            <span class="text-[10px] font-bold tracking-[0.15em] uppercase text-[#6f26de]">MIDI Scene Launcher</span>
-            <h3 class="text-2xl sm:text-3xl font-bold text-white mt-2 mb-2">Kaiser-1</h3>
-            <p class="text-sm text-[#b4b4b4] mb-4 leading-relaxed">A dedicated MIDI scene launcher for hardware. Switch between setups, recall scenes, and route control messages across your gear with zero menu diving.</p>
+            <span class="text-[10px] font-bold tracking-[0.15em] uppercase text-[#6f26de]">Phrase Sequencer</span>
+            <h3 id="ems-title" class="text-2xl sm:text-3xl font-bold text-white mt-2 mb-2">EMS</h3>
+            <p class="text-sm text-[#b4b4b4] mb-4 leading-relaxed">Electro Music System turns your Mac keyboard into a phrase sequencer. Lock the drums, try new bass lines and chords, then arrange your scenes.</p>
             <div class="flex flex-wrap gap-1.5 mb-5">
-              <span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-[#6f26de] bg-white border border-[#6f26de] px-2.5 py-1">In development</span>
+              <span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-[#6f26de] bg-white border border-[#6f26de] px-2.5 py-1">Preview</span>
+              <span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-[#b4b4b4] border border-[#b4b4b4] px-2.5 py-1">macOS</span>
+              <span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-[#b4b4b4] border border-[#b4b4b4] px-2.5 py-1">MIDI</span>
             </div>
-            <div class="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <span class="text-xl sm:text-2xl font-bold text-white">Coming soon</span>
-              </div>
-            </div>
+            <a id="ems-demo" href="https://www.youtube.com/watch?v=TKniclDi1II&amp;lc=UgxDndSZKqrJUIJl9o14AaABAg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-2.5 bg-[#6f26de] text-white text-xs font-bold tracking-[0.15em] uppercase whitespace-nowrap hover:bg-white hover:text-black transition-colors rounded-full">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2v12l11-6z"/></svg>
+              Watch demo
+            </a>
+            <dialog id="ems-player" aria-label="EMS video demo" class="m-auto w-[92vw] max-w-5xl max-h-[calc(100dvh-1rem)] bg-black text-white backdrop:bg-black/80">
+              <form method="dialog" class="flex items-center justify-between gap-2 px-4 text-xs">
+                <a target="_blank" rel="noopener noreferrer" class="py-4 underline underline-offset-4">Watch on YouTube</a>
+                <button type="submit" autofocus class="py-4 font-bold">Close ×</button>
+              </form>
+              <iframe
+                title="EMS — Electro Music System | Live Composition 001"
+                data-video-embed="https://www.youtube-nocookie.com/embed/TKniclDi1II?autoplay=1&amp;playsinline=1"
+                class="block w-full aspect-video max-h-[calc(100dvh-4rem)]"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowfullscreen
+              ></iframe>
+            </dialog>
           </div>
-        </div>
+        </article>
     </div>
   </section>
 
@@ -264,15 +280,15 @@
         <p class="text-xs font-semibold text-[#6f26de] tracking-[0.2em] uppercase mb-6 terminal-label">
           <span class="term-slash text-[#b4b4b4]">/</span> <span class="term-text text-[#6f26de]" style="--char-count: 14">In development</span> <span class="term-block text-[#6f26de]">■</span>
         </p>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-6 text-black">Two hardware instruments taking shape.</h2>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-6 text-black">Polydeck</h2>
         <p class="text-black max-w-xl mx-auto mb-4 leading-relaxed text-sm sm:text-base">
-          Polydeck and Kaiser-1 are early hardware projects built around the same workflow-first idea: clear physical control, focused jobs, and less time in menus.
+          We’re building a portable MIDI controller with a wide playing surface. Polydeck will connect to your setup over Bluetooth, USB MIDI, or TRS MIDI Type A.
         </p>
         <p class="text-black max-w-xl mx-auto mb-10 leading-relaxed text-sm sm:text-base">
-          Details, availability, and any open-hardware plans will be shared as the designs mature.
+          We’ll share details on availability and any open-hardware plans as the design develops.
         </p>
-        <a href="#products" class="inline-flex items-center gap-2 px-6 py-3 bg-[#6f26de] text-white font-semibold rounded-full hover:bg-black transition-colors text-sm">
-          See the concepts
+        <a href="#polydeck" class="inline-flex items-center gap-2 px-6 py-3 bg-[#6f26de] text-white font-semibold rounded-full hover:bg-black transition-colors text-sm">
+          View Polydeck
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
