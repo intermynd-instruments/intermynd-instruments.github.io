@@ -17,6 +17,7 @@
     "defaultPrivacyLevel": "mask"
   },
   "links": {
+    "emsRelease": "https://github.com/intermynd-instruments/ems-releases/releases/latest",
     "itch": "https://intermynd-instruments.itch.io/ds-8",
     "merch": "https://intermynd.redbubble.com",
     "github": "https://github.com/intermynd-instruments",

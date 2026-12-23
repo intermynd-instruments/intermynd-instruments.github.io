@@ -1,7 +1,7 @@
 ---json
 {
   "title": "Intermynd Instruments — Workflow-first musical instruments",
-  "description": "Explore DS-8 Drumstream for PS Vita, share music with Trackspace, and preview the Polydeck MIDI controller and EMS (Electro Music System) for Mac.",
+  "description": "Download EMS (Electro Music System) for Mac, explore DS-8 Drumstream for PS Vita, share music with Trackspace, and preview the Polydeck MIDI controller.",
   "ogTitle": "Intermynd Instruments — Workflow-first instruments",
   "twitterTitle": "Intermynd Instruments — Workflow-first instruments",
   "permalink": "/index.html",
@@ -10,6 +10,10 @@
     {
       "href": "#products",
       "label": "Products"
+    },
+    {
+      "href": "#ems",
+      "label": "EMS"
     },
     {
       "href": "#approach",
@@ -27,6 +31,10 @@
         {
           "href": "#products",
           "label": "Products"
+        },
+        {
+          "href": "#ems",
+          "label": "EMS"
         },
         {
           "href": "#approach",
@@ -69,7 +77,6 @@
 {% extends "layouts/base.njk" %}
 
 {% block body %}
-{% raw %}
   <!-- Hero -->
   <section class="pt-16 relative bg-[#6f26de]">
     <div class="absolute inset-0 dot-grid"></div>
@@ -83,7 +90,7 @@
           Workflow-first instruments for the connected mind.
         </p>
         <p class="text-sm sm:text-base text-[#b4b4b4] max-w-xl mb-12 leading-relaxed">
-          Make beats on PS Vita with DS-8, preview EMS for Mac, and share tracks for feedback with Trackspace.
+          Make beats on PS Vita with DS-8, write electro on Mac with EMS, and share tracks for feedback with Trackspace.
         </p>
         <div class="flex flex-wrap gap-4">
           <a href="/ds8.html" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-black font-semibold rounded-full hover:bg-[#b4b4b4] transition-colors text-sm">
@@ -92,7 +99,7 @@
           </a>
           <a href="#ems" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#b4b4b4] text-white hover:border-white transition-colors text-sm font-semibold">
             <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2v12l11-6z"/></svg>
-            Preview EMS
+            Explore EMS
           </a>
           <a href="#approach" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#b4b4b4] text-white hover:border-white hover:text-white transition-all text-sm font-semibold">
             Our approach
@@ -186,22 +193,26 @@
           </div>
         </div>
         <!-- EMS -->
-        <article id="ems" aria-labelledby="ems-title" class="scroll-mt-16">
+        <article id="ems-card" aria-labelledby="ems-title" class="scroll-mt-16">
           <a href="/img/ems.png" class="group aspect-square flex items-center justify-center overflow-hidden bg-[#09090b] px-4 cursor-zoom-in" aria-label="View the EMS workspace at full size">
             <img src="/img/ems.png" alt="EMS phrase sequencer with the Machine bass synth selected in the Undertow scene" width="2880" height="1760" loading="lazy" class="w-full h-auto transition-transform duration-300 motion-safe:group-hover:scale-150">
           </a>
           <div class="p-6 sm:p-8 lg:p-10">
             <span class="text-[10px] font-bold tracking-[0.15em] uppercase text-[#6f26de]">Phrase Sequencer</span>
             <h3 id="ems-title" class="text-2xl sm:text-3xl font-bold text-white mt-2 mb-2">EMS</h3>
-            <p class="text-sm text-[#b4b4b4] mb-4 leading-relaxed">Electro Music System turns your Mac keyboard into a phrase sequencer. Lock the drums, try new bass lines and chords, then arrange your scenes.</p>
+            <p class="text-sm text-[#b4b4b4] mb-4 leading-relaxed">
+              Electro Music System turns your Mac keyboard into a phrase sequencer.
+              <a id="ems-demo" href="https://www.youtube.com/watch?v=TKniclDi1II&amp;lc=UgxDndSZKqrJUIJl9o14AaABAg" target="_blank" rel="noopener noreferrer" class="text-white underline underline-offset-4 whitespace-nowrap hover:text-[#b4b4b4]">Watch the intro</a>
+              to see how a drum pattern grows into a track.
+            </p>
             <div class="flex flex-wrap gap-1.5 mb-5">
               <span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-[#6f26de] bg-white border border-[#6f26de] px-2.5 py-1">Preview</span>
               <span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-[#b4b4b4] border border-[#b4b4b4] px-2.5 py-1">macOS</span>
               <span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-[#b4b4b4] border border-[#b4b4b4] px-2.5 py-1">MIDI</span>
             </div>
-            <a id="ems-demo" href="https://www.youtube.com/watch?v=TKniclDi1II&amp;lc=UgxDndSZKqrJUIJl9o14AaABAg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-2.5 bg-[#6f26de] text-white text-xs font-bold tracking-[0.15em] uppercase whitespace-nowrap hover:bg-white hover:text-black transition-colors rounded-full">
-              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2v12l11-6z"/></svg>
-              Watch demo
+            <a href="{{ site.links.emsRelease }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-2.5 bg-[#6f26de] text-white text-xs font-bold tracking-[0.15em] uppercase whitespace-nowrap hover:bg-white hover:text-black transition-colors rounded-full">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1v9m-4-4 4 4 4-4M2 11v3h12v-3"/></svg>
+              Download for Mac
             </a>
             <dialog id="ems-player" aria-label="EMS video demo" class="m-auto w-[92vw] max-w-5xl max-h-[calc(100dvh-1rem)] bg-black text-white backdrop:bg-black/80">
               <form method="dialog" class="flex items-center justify-between gap-2 px-4 text-xs">
@@ -219,6 +230,53 @@
             </dialog>
           </div>
         </article>
+    </div>
+  </section>
+
+  <!-- Electro Music System -->
+  <section id="ems" aria-labelledby="ems-heading" class="scroll-mt-16 bg-[#6f26de] text-white">
+    <div class="mx-auto grid items-center gap-8 px-3 py-14 sm:px-8 lg:grid-cols-[2fr_3fr] lg:gap-12 lg:px-16 lg:py-24 xl:gap-16 max-w-[112rem]">
+      <div class="max-w-xl">
+        <h2 id="ems-heading" class="text-2xl sm:text-3xl lg:text-2xl xl:text-3xl font-bold tracking-tight">
+          <svg viewBox="47 0 103 38" class="w-48 sm:w-64 lg:w-[min(22vw,22rem)] mb-2" role="img" aria-label="EMS">
+            <g fill="currentColor" transform="translate(55,8) skewX(-17)">
+              <path d="M0 5L5 0H27V5H8V8.5H25V13.5H8V17H27V22H0Z"/>
+              <path d="M30 0H63L67 4V22H59V6H52V22H45V6H38V22H30Z"/>
+              <path d="M70 4L74 0H97V5.5H78V8.5H93L97 12.5V18L93 22H70V16.5H89V13.5H74L70 9.5Z"/>
+            </g>
+            <path fill="currentColor" d="M143 1h2v3h3v2h-3v3h-2V6h-3V4h3Z"/>
+          </svg>
+          Electro Music System
+        </h2>
+        <p class="mt-4 text-sm sm:text-base leading-relaxed">
+          Start with a beat. On the bass track, use the left and right arrow keys to try different phrases as the drums play. Lock the bass line you like, build a 32-bar arrangement, then export MIDI or audio stems.
+        </p>
+      </div>
+      <div class="grid lg:col-start-2 lg:row-start-1 lg:row-span-2">
+        <a id="ems-film" href="https://www.youtube.com/watch?v=ZpetN8DMq_Q&amp;feature=youtu.be" target="_blank" rel="noopener noreferrer" aria-label="Play video — EMS keyboard-driven electronic music composition" class="group relative aspect-video bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+          <img src="/img/ems-idea-to-groove.jpg" alt="Idea to groove in minutes" width="1600" height="900" loading="lazy" class="w-full h-full object-cover">
+          <span class="absolute bottom-3 right-3 sm:bottom-6 sm:right-6 inline-flex items-center gap-2 rounded-full bg-white px-3 py-2 sm:px-6 sm:py-3 text-xs sm:text-sm font-bold uppercase text-black group-hover:bg-[#b4b4b4]">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2v12l11-6z"/></svg>
+            Play video
+          </span>
+        </a>
+        <iframe
+          hidden
+          title="EMS — Keyboard-Driven Electronic Music Composition"
+          data-video-embed="https://www.youtube-nocookie.com/embed/ZpetN8DMq_Q?autoplay=1&amp;playsinline=1"
+          class="w-full aspect-video bg-black"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div>
+        <a href="{{ site.links.emsRelease }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black text-sm font-semibold hover:bg-[#b4b4b4] transition-colors">
+          Download EMS for Mac
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1v9m-4-4 4 4 4-4M2 11v3h12v-3"/></svg>
+        </a>
+        <p class="mt-3 text-xs leading-relaxed">macOS 13+ · Apple silicon and Intel</p>
+      </div>
     </div>
   </section>
 
@@ -296,7 +354,6 @@
   </section>
 
   <!-- Footer -->
-{% endraw %}
 {% endblock %}
 
 {% block scripts %}{% include "partials/scripts-index.njk" %}{% endblock %}

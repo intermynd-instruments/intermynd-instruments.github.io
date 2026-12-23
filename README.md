@@ -32,8 +32,10 @@ Only files listed as passthrough copies reach the published site (CNAME, logos, 
 images, and selected media), so `.DS_Store`, unused fonts, and the 23 MB of unreferenced brand
 wallpapers never get published. See the commented wallpaper line in `eleventy.config.js`.
 
-The EMS preview at `/#ems` uses the workspace screenshot (`img/ems.png`). The **Watch demo** link
-loads the YouTube player on demand and opens YouTube directly when JavaScript is disabled.
+The EMS card uses `img/ems.png` and links to the original intro in its description. The dedicated
+section at `/#ems` uses `img/ems-idea-to-groove.jpg` as the poster for a separate walkthrough. Both
+videos load on demand and link directly to YouTube without JavaScript. Both Mac download buttons use
+`links.emsRelease` in `src/_data/site.json` to open the latest public GitHub release.
 
 ## Layout
 

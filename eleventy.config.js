@@ -36,6 +36,7 @@ const MEDIA = [
   "img/vid.mp4",
   "img/vid.webm",
   "img/ems.png",
+  "img/ems-idea-to-groove.jpg",
 ];
 
 const JETBRAINS_MONO =
