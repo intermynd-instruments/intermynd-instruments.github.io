@@ -2,358 +2,221 @@
 {
   "title": "Intermynd Instruments — Workflow-first musical instruments",
   "description": "Download EMS (Electro Music System) for Mac, explore DS-8 Drumstream for PS Vita, share music with Trackspace, and preview the Polydeck MIDI controller.",
-  "ogTitle": "Intermynd Instruments — Workflow-first instruments",
-  "twitterTitle": "Intermynd Instruments — Workflow-first instruments",
+  "ogImage": "/img/intermynd-halftone.webp",
   "permalink": "/index.html",
-  "reveal": true,
+  "preloadDisplayFont": true,
   "navLinks": [
-    {
-      "href": "#products",
-      "label": "Products"
-    },
-    {
-      "href": "#ems",
-      "label": "EMS"
-    },
-    {
-      "href": "#approach",
-      "label": "Approach"
-    },
-    {
-      "href": "#development",
-      "label": "In development"
-    }
+    { "href": "#products", "label": "Products" },
+    { "href": "/ds8.html", "label": "DS-8 Drumstream" },
+    { "href": "#ems", "label": "EMS" },
+    { "href": "#approach", "label": "Our approach" }
   ],
   "footerColumns": [
     {
-      "label": "Navigate",
+      "label": "Products",
       "links": [
-        {
-          "href": "#products",
-          "label": "Products"
-        },
-        {
-          "href": "#ems",
-          "label": "EMS"
-        },
-        {
-          "href": "#approach",
-          "label": "Approach"
-        },
-        {
-          "href": "#development",
-          "label": "In development"
-        }
+        { "href": "/ds8.html", "label": "DS-8 Drumstream" },
+        { "href": "https://trackspace.io", "label": "Trackspace", "external": true },
+        { "href": "#polydeck", "label": "Polydeck" },
+        { "href": "#ems", "label": "EMS" }
+      ]
+    },
+    {
+      "label": "Explore",
+      "links": [
+        { "href": "#approach", "label": "Our approach" },
+        { "href": "#development", "label": "In development" },
+        { "href": "/ds8/manual.html", "label": "DS-8 user manual" },
+        { "href": "https://github.com/intermynd-instruments/psvita-usb-audio-midi", "label": "USB plugin", "external": true }
       ]
     },
     {
       "label": "Connect",
       "links": [
-        {
-          "href": "https://intermynd.redbubble.com",
-          "label": "Official merch shop",
-          "external": true
-        },
-        {
-          "href": "https://github.com/intermynd-instruments",
-          "label": "GitHub",
-          "external": true
-        },
-        {
-          "href": "https://github.com/intermynd-instruments/psvita-usb-audio-midi",
-          "label": "Open-source USB plugin",
-          "external": true
-        },
-        {
-          "href": "https://www.youtube.com/@intermynd-instruments",
-          "label": "Subscribe on YouTube",
-          "external": true
-        }
+        { "href": "https://intermynd.redbubble.com", "label": "Merch shop", "external": true },
+        { "href": "https://github.com/intermynd-instruments", "label": "GitHub", "external": true },
+        { "href": "https://www.youtube.com/@intermynd-instruments", "label": "YouTube", "external": true }
       ]
     }
   ]
 }
 ---
 {% extends "layouts/base.njk" %}
+{% from "partials/icons.njk" import arrow, play, download %}
+{% set intro = "https://www.youtube.com/watch?v=TKniclDi1II&lc=UgxDndSZKqrJUIJl9o14AaABAg" %}
 
 {% block body %}
-  <!-- Hero -->
-  <section class="pt-16 relative bg-[#6f26de]">
-    <div class="absolute inset-0 dot-grid"></div>
-    <div class="w-full px-3 lg:px-16 pt-6 pb-24 relative z-10">
-      <div>
-        <span class="hero-blink text-[#b4b4b4] text-xl sm:text-2xl mb-4 block">■</span>
-        <h1 class="mb-8 sm:mb-12">
-          <img src="/assets/intermynd-logotype-white.svg" alt="Intermynd Instruments" class="w-full max-w-[64rem] h-auto">
-        </h1>
-        <p class="text-lg sm:text-xl lg:text-2xl text-white max-w-2xl sm:max-w-none sm:whitespace-nowrap mb-4 font-light leading-relaxed uppercase">
-          Workflow-first instruments for the connected mind.
-        </p>
-        <p class="text-sm sm:text-base text-[#b4b4b4] max-w-xl mb-12 leading-relaxed">
-          Make beats on PS Vita with DS-8, write electro on Mac with EMS, and share tracks for feedback with Trackspace.
-        </p>
-        <div class="flex flex-wrap gap-4">
-          <a href="/ds8.html" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-black font-semibold rounded-full hover:bg-[#b4b4b4] transition-colors text-sm">
-            Explore DS-8
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a href="#ems" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#b4b4b4] text-white hover:border-white transition-colors text-sm font-semibold">
-            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2v12l11-6z"/></svg>
-            Explore EMS
-          </a>
-          <a href="#approach" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#b4b4b4] text-white hover:border-white hover:text-white transition-all text-sm font-semibold">
-            Our approach
+<main class="home">
+  <section class="studio">
+    <img class="studio-wallpaper" src="/img/intermynd-halftone.webp" alt="" width="1920" height="1080" fetchpriority="high">
+    <div class="wrap studio-layout">
+      <div class="studio-copy">
+        <h1><img src="/assets/intermynd-logotype-white.svg" width="1446" height="412" alt="Intermynd Instruments"></h1>
+        <p>Workflow-first instruments<br>for the connected mind.</p>
+        <div class="actions">
+          <a href="#products" class="button button--violet">Explore products {{ arrow("down") }}</a>
+          <a href="{{ intro }}" target="_blank" rel="noopener noreferrer" class="demo-link" data-intro>
+            <span class="play-icon">{{ play() }}</span> <span><span class="watch">Watch </span>EMS demo</span>
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Products Grid -->
-  <section id="products" class="border-t border-[#b4b4b4] bg-black scroll-mt-20 fade-section">
-    <div class="w-full px-3 lg:px-16 pt-24 pb-14 bg-white">
-      <p class="text-xs font-semibold text-[#6f26de] tracking-[0.2em] uppercase mb-4 terminal-label">
-        <span class="term-slash text-[#b4b4b4]">/</span> <span class="term-text text-[#6f26de]" style="--char-count: 8">Products</span> <span class="term-block text-[#6f26de]">■</span>
-      </p>
-      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-3 text-black">Instruments and tools for your next track.</h2>
-      <p class="text-black max-w-2xl leading-relaxed text-sm sm:text-base">
-        Explore DS-8 Drumstream and Trackspace, get a first look at Polydeck, and watch EMS in action.
-      </p>
-    </div>
+  <section id="products" class="catalog" aria-labelledby="catalog-title">
+    <div class="wrap">
+      <div class="catalog-head">
+        <h2 id="catalog-title" class="display">Products</h2>
+        <div class="filters" role="group" aria-label="Filter products" hidden>
+          <button type="button" aria-pressed="true" data-filter="all">All</button>
+          <button type="button" aria-pressed="false" data-filter="software">Software</button>
+          <button type="button" aria-pressed="false" data-filter="hardware">Hardware</button>
+        </div>
+      </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-0 bg-black products-grid products-grid--catalog w-full px-2">
-        <!-- Drumstream -->
-        <div class="group">
-          <div class="aspect-square flex items-center justify-center bg-black p-6 sm:p-8 lg:p-10 relative overflow-hidden">
-            <img src="/ds8.png" alt="DS-8 Drumstream" class="w-full h-full object-contain transition-opacity duration-300 group-hover:opacity-0">
-            <img src="/ds8.png" alt="DS-8 Drumstream zoomed" class="absolute inset-0 w-full h-full object-contain p-2 sm:p-3 lg:p-4 opacity-0 scale-150 transition-opacity duration-300 group-hover:opacity-100">
-          </div>
-          <div class="border-t border-[#b4b4b4]"></div>
-          <div class="p-6 sm:p-8 lg:p-10">
-            <span class="text-[10px] font-bold tracking-[0.15em] uppercase text-[#6f26de]">Drum Machine</span>
-            <h3 class="text-2xl sm:text-3xl font-bold text-white mt-2 mb-2">DS-8 Drumstream</h3>
-            <p class="text-sm text-[#b4b4b4] mb-4 leading-relaxed">Eight-track drum synthesis, sampling, sequencing, arranging, and Live&nbsp;&nbsp;FX in one portable PS Vita workflow.</p>
-            <div class="flex flex-wrap gap-1.5 mb-5">
-              <span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-[#b4b4b4] bg-black border border-[#b4b4b4] px-2.5 py-1">Homebrew</span>
-              <span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-[#b4b4b4] bg-black border border-[#b4b4b4] px-2.5 py-1">PS Vita</span>
-            </div>
-            <div class="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <span class="text-xl sm:text-2xl font-bold text-white">Free download</span>
-                <p class="text-xs text-[#b4b4b4] mt-1">Available on Itch.io</p>
-              </div>
-              <a href="/ds8.html" class="inline-flex items-center px-6 py-2.5 bg-[#6f26de] text-white text-xs font-bold tracking-[0.15em] uppercase whitespace-nowrap hover:bg-white hover:text-black transition-colors rounded-full">Find out more</a>
-            </div>
-          </div>
-        </div>
-        <!-- Trackspace -->
-        <div>
-          <div class="aspect-square flex items-center justify-center bg-[#09090b] p-6 sm:p-8 lg:p-10">
-            <div class="w-full max-w-[240px] aspect-[10/3] overflow-hidden">
-              <img src="/assets/trackspace-logo.png" alt="Trackspace" width="752" height="72" class="block h-full w-auto max-w-none">
-            </div>
-          </div>
-          <div class="border-t border-[#b4b4b4]"></div>
-          <div class="p-6 sm:p-8 lg:p-10">
-            <span class="text-[10px] font-bold tracking-[0.15em] uppercase text-[#6f26de]">Music Collaboration</span>
-            <h3 class="text-2xl sm:text-3xl font-bold text-white mt-2 mb-2">Trackspace</h3>
-            <p class="text-sm text-[#b4b4b4] mb-4 leading-relaxed">Keep every track version, A/B comparison, and timed comment together. Share your music, collect focused feedback, and keep moving toward the finished track.</p>
-            <div class="flex flex-wrap gap-1.5 mb-5">
-              <span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-[#b4b4b4] bg-black border border-[#b4b4b4] px-2.5 py-1">Web app</span>
-              <span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-[#b4b4b4] bg-black border border-[#b4b4b4] px-2.5 py-1">Version history</span>
-            </div>
-            <a href="https://trackspace.io" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-6 py-2.5 bg-[#6f26de] text-white text-xs font-bold tracking-[0.15em] uppercase whitespace-nowrap hover:bg-white hover:text-black transition-colors rounded-full">Visit Trackspace</a>
-          </div>
-        </div>
-        <!-- Polydeck -->
-        <div id="polydeck" class="group polydeck-group scroll-mt-16">
-          <div class="aspect-square flex items-center justify-center bg-[#dfdfdf] p-6 sm:p-8 lg:p-10 relative overflow-hidden">
-            <img src="/pd12-top.jpeg" alt="Polydeck" class="polydeck-top w-full h-full object-contain transition-opacity duration-300 group-hover:opacity-0">
-            <img src="/pd12-closeup.jpeg" alt="Polydeck closeup" class="polydeck-closeup absolute inset-0 w-full h-full object-contain p-4 sm:p-5 lg:p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-            <div class="absolute left-1/2 -translate-x-1/2 bottom-3 flex gap-2 z-10">
-              <button class="color-dot w-4 h-4 rounded-full border-2 border-white bg-black ring-2 ring-[#6f26de]" data-color="black" aria-label="Black finish"></button>
-              <button class="color-dot w-4 h-4 rounded-full border-2 border-black bg-white" data-color="white" aria-label="White finish"></button>
-            </div>
-          </div>
-          <div class="border-t border-[#b4b4b4]"></div>
-          <div class="p-6 sm:p-8 lg:p-10">
-            <span class="text-[10px] font-bold tracking-[0.15em] uppercase text-[#6f26de]">Performance Controller</span>
-            <h3 class="text-2xl sm:text-3xl font-bold text-white mt-2 mb-2">Polydeck</h3>
-            <p class="text-sm text-[#b4b4b4] mb-4 leading-relaxed">A broader performance surface without giving up portability, clarity, or a modern control experience.</p>
-            <div class="flex flex-wrap gap-1.5 mb-5">
-              <span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-[#b4b4b4] bg-black border border-[#b4b4b4] px-2.5 py-1">Bluetooth</span>
-              <span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-[#b4b4b4] bg-black border border-[#b4b4b4] px-2.5 py-1">MIDI TRS A</span>
-              <span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-[#b4b4b4] bg-black border border-[#b4b4b4] px-2.5 py-1">USB MIDI</span>
-            </div>
-            <div class="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <span class="text-xl sm:text-2xl font-bold text-white">More info soon</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- EMS -->
-        <article id="ems-card" aria-labelledby="ems-title" class="scroll-mt-16">
-          <a href="/img/ems.png" class="group aspect-square flex items-center justify-center overflow-hidden bg-[#09090b] px-4 cursor-zoom-in" aria-label="View the EMS workspace at full size">
-            <img src="/img/ems.png" alt="EMS phrase sequencer with the Machine bass synth selected in the Undertow scene" width="2880" height="1760" loading="lazy" class="w-full h-auto transition-transform duration-300 motion-safe:group-hover:scale-150">
+      <div class="product-grid">
+        <article class="product" data-type="software">
+          <a href="/ds8.html" class="product-art art-ds8" aria-label="Explore DS-8 Drumstream">
+            <img src="/ds8.png" alt="DS-8 running on PS Vita" width="2040" height="931">
           </a>
-          <div class="p-6 sm:p-8 lg:p-10">
-            <span class="text-[10px] font-bold tracking-[0.15em] uppercase text-[#6f26de]">Phrase Sequencer</span>
-            <h3 id="ems-title" class="text-2xl sm:text-3xl font-bold text-white mt-2 mb-2">EMS</h3>
-            <p class="text-sm text-[#b4b4b4] mb-4 leading-relaxed">
-              Electro Music System turns your Mac keyboard into a phrase sequencer.
-              <a id="ems-demo" href="https://www.youtube.com/watch?v=TKniclDi1II&amp;lc=UgxDndSZKqrJUIJl9o14AaABAg" target="_blank" rel="noopener noreferrer" class="text-white underline underline-offset-4 whitespace-nowrap hover:text-[#b4b4b4]">Watch the intro</a>
-              to see how a drum pattern grows into a track.
-            </p>
-            <div class="flex flex-wrap gap-1.5 mb-5">
-              <span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-[#6f26de] bg-white border border-[#6f26de] px-2.5 py-1">Preview</span>
-              <span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-[#b4b4b4] border border-[#b4b4b4] px-2.5 py-1">macOS</span>
-              <span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-[#b4b4b4] border border-[#b4b4b4] px-2.5 py-1">MIDI</span>
+          <div class="product-copy">
+            <span class="label">Drum machine &nbsp;/&nbsp; PS Vita</span>
+            <h3>DS-8 Drumstream</h3>
+            <p>Synthesize drums, chop samples and perform live on an eight-track groovebox for a modified PS Vita.</p>
+            <div class="product-end">
+              <a href="/ds8.html">Find out more {{ arrow() }}</a>
+              <span>Free download</span>
             </div>
-            <a href="{{ site.links.emsRelease }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-2.5 bg-[#6f26de] text-white text-xs font-bold tracking-[0.15em] uppercase whitespace-nowrap hover:bg-white hover:text-black transition-colors rounded-full">
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1v9m-4-4 4 4 4-4M2 11v3h12v-3"/></svg>
-              Download for Mac
-            </a>
-            <dialog id="ems-player" aria-label="EMS video demo" class="m-auto w-[92vw] max-w-5xl max-h-[calc(100dvh-1rem)] bg-black text-white backdrop:bg-black/80">
-              <form method="dialog" class="flex items-center justify-between gap-2 px-4 text-xs">
-                <a target="_blank" rel="noopener noreferrer" class="py-4 underline underline-offset-4">Watch on YouTube</a>
-                <button type="submit" autofocus class="py-4 font-bold">Close ×</button>
-              </form>
-              <iframe
-                title="EMS — Electro Music System | Live Composition 001"
-                data-video-embed="https://www.youtube-nocookie.com/embed/TKniclDi1II?autoplay=1&amp;playsinline=1"
-                class="block w-full aspect-video max-h-[calc(100dvh-4rem)]"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                allowfullscreen
-              ></iframe>
-            </dialog>
           </div>
         </article>
+
+        <article class="product" data-type="software">
+          <a class="product-art art-trackspace" href="https://trackspace.io" target="_blank" rel="noopener noreferrer" aria-label="Open Trackspace">
+            <span><img src="/assets/trackspace-logo.png" alt="Trackspace" width="752" height="72"></span>
+          </a>
+          <div class="product-copy">
+            <span class="label">Collaboration &nbsp;/&nbsp; Web</span>
+            <h3>Trackspace</h3>
+            <p>Share a work in progress, compare versions side by side and collect feedback at specific moments in the track.</p>
+            <div class="product-end">
+              <a href="https://trackspace.io" target="_blank" rel="noopener noreferrer">Visit Trackspace {{ arrow("out") }}</a>
+            </div>
+          </div>
+        </article>
+
+        <article id="polydeck" class="product" data-type="hardware">
+          <div class="product-art art-polydeck">
+            <img src="/pd12-top.jpeg" alt="Black Polydeck controller" class="polydeck-top">
+            <img src="/pd12-closeup.jpeg" alt="Detail of the pads and screen" class="polydeck-closeup" loading="lazy" hidden>
+            <div class="finish" role="group" aria-label="Polydeck finish">
+              <button type="button" data-color="black" aria-pressed="true" aria-label="Black finish"></button>
+              <button type="button" data-color="white" aria-pressed="false" aria-label="White finish"></button>
+            </div>
+            <button type="button" class="detail" aria-label="Show Polydeck close-up" aria-pressed="false">
+              <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="8" cy="8" r="6"/><path d="M12.5 12.5 18 18M5 8h6"/><path class="plus" d="M8 5v6"/>
+              </svg>
+            </button>
+          </div>
+          <div class="product-copy">
+            <span class="label">MIDI controller &nbsp;/&nbsp; Hardware</span>
+            <h3>Polydeck</h3>
+            <p>A portable performance controller with a wide playing surface, Bluetooth, USB MIDI and TRS MIDI Type A.</p>
+            <div class="product-end"><a href="#development">In development {{ arrow("down") }}</a></div>
+          </div>
+        </article>
+
+        <article id="ems-card" class="product" data-type="software">
+          <a href="/img/ems.png" class="product-art art-ems" aria-label="View the EMS workspace at full size">
+            <img src="/img/ems.png" alt="Electro Music System sequencer and bass synth" width="2880" height="1760" loading="lazy">
+          </a>
+          <div class="product-copy">
+            <span class="label">Phrase sequencer &nbsp;/&nbsp; macOS</span>
+            <h3>EMS</h3>
+            <p>Electro Music System turns your Mac keyboard into a phrase sequencer. <a id="ems-demo" data-intro href="{{ intro }}" target="_blank" rel="noopener noreferrer">Watch the intro</a> to hear it in action.</p>
+            <div class="product-end">
+              <a href="{{ site.links.emsRelease }}" target="_blank" rel="noopener noreferrer">Download for Mac {{ download() }}</a>
+              <span>Preview</span>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
-  <!-- Electro Music System -->
-  <section id="ems" aria-labelledby="ems-heading" class="scroll-mt-16 bg-[#6f26de] text-white">
-    <div class="mx-auto grid items-center gap-8 px-3 py-14 sm:px-8 lg:grid-cols-[2fr_3fr] lg:gap-12 lg:px-16 lg:py-24 xl:gap-16 max-w-[112rem]">
-      <div class="max-w-xl">
-        <h2 id="ems-heading" class="text-2xl sm:text-3xl lg:text-2xl xl:text-3xl font-bold tracking-tight">
-          <svg viewBox="47 0 103 38" class="w-48 sm:w-64 lg:w-[min(22vw,22rem)] mb-2" role="img" aria-label="EMS">
-            <g fill="currentColor" transform="translate(55,8) skewX(-17)">
-              <path d="M0 5L5 0H27V5H8V8.5H25V13.5H8V17H27V22H0Z"/>
-              <path d="M30 0H63L67 4V22H59V6H52V22H45V6H38V22H30Z"/>
-              <path d="M70 4L74 0H97V5.5H78V8.5H93L97 12.5V18L93 22H70V16.5H89V13.5H74L70 9.5Z"/>
-            </g>
-            <path fill="currentColor" d="M143 1h2v3h3v2h-3v3h-2V6h-3V4h3Z"/>
-          </svg>
-          Electro Music System
-        </h2>
-        <p class="mt-4 text-sm sm:text-base leading-relaxed">
-          Start with a beat. On the bass track, use the left and right arrow keys to try different phrases as the drums play. Lock the bass line you like, build a 32-bar arrangement, then export MIDI or audio stems.
-        </p>
-      </div>
-      <div class="grid lg:col-start-2 lg:row-start-1 lg:row-span-2">
-        <a id="ems-film" href="https://www.youtube.com/watch?v=ZpetN8DMq_Q&amp;feature=youtu.be" target="_blank" rel="noopener noreferrer" aria-label="Play video — EMS keyboard-driven electronic music composition" class="group relative aspect-video bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
-          <img src="/img/ems-idea-to-groove.jpg" alt="Idea to groove in minutes" width="1920" height="1080" loading="lazy" class="w-full h-full object-cover">
-          <span class="absolute bottom-3 right-3 sm:bottom-6 sm:right-6 inline-flex items-center gap-2 rounded-full bg-white px-3 py-2 sm:px-6 sm:py-3 text-xs sm:text-sm font-bold uppercase text-black group-hover:bg-[#b4b4b4]">
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2v12l11-6z"/></svg>
-            Play video
-          </span>
-        </a>
-        <iframe
-          hidden
-          title="EMS — Keyboard-Driven Electronic Music Composition"
-          data-video-embed="https://www.youtube-nocookie.com/embed/ZpetN8DMq_Q?autoplay=1&amp;playsinline=1"
-          class="w-full aspect-video bg-black"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowfullscreen
-        ></iframe>
-      </div>
+  <section id="ems" class="feature" aria-labelledby="ems-heading">
+    <div class="wrap split">
       <div>
-        <a href="{{ site.links.emsRelease }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black text-sm font-semibold hover:bg-[#b4b4b4] transition-colors">
-          Download EMS for Mac
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1v9m-4-4 4 4 4-4M2 11v3h12v-3"/></svg>
+        <p class="label">EMS &nbsp;/&nbsp; macOS</p>
+        <h2 id="ems-heading" class="display">Electro Music System</h2>
+        <p>Start with a beat. Use the arrow keys to try different bass phrases while the drums play. Lock in your favorite, build a 32‑bar arrangement, then export MIDI or audio stems.</p>
+        <a href="{{ site.links.emsRelease }}" target="_blank" rel="noopener noreferrer" class="button button--light">
+          Download EMS for Mac {{ download() }}
         </a>
-        <p class="mt-3 text-xs leading-relaxed">macOS 13+ · Apple silicon and Intel</p>
+        <small>macOS 13+ · Apple silicon and Intel</small>
       </div>
-    </div>
-  </section>
-
-  <!-- Approach -->
-  <section id="approach" class="border-t border-[#b4b4b4] bg-white scroll-mt-20 fade-section">
-    <div class="w-full px-3 lg:px-16 py-24">
-      <p class="text-xs font-semibold text-[#6f26de] tracking-[0.2em] uppercase mb-4 terminal-label">
-        <span class="term-slash text-[#b4b4b4]">/</span> <span class="term-text text-[#6f26de]" style="--char-count: 8">Approach</span> <span class="term-block text-[#6f26de]">■</span>
-      </p>
-      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4 text-black">Built around the musical loop.</h2>
-      <p class="text-black max-w-2xl mb-16 leading-relaxed text-sm sm:text-base">
-        DS-8 expresses the Intermynd approach: move from the first hit to a complete performance without losing momentum or changing tools.
-      </p>
-      <div class="grid sm:grid-cols-3 gap-10">
-        <div class="border-t border-[#b4b4b4] pt-8">
-          <div class="w-10 h-10 rounded-lg bg-white border border-[#6f26de] flex items-center justify-center mb-5">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-          </div>
-          <h3 class="text-lg font-semibold mb-3 text-black">Immediate control</h3>
-          <p class="text-sm text-black leading-relaxed">Make and edit rhythms without interrupting playback. The controls stay close to the musical decision in front of you.</p>
-        </div>
-        <div class="border-t border-[#b4b4b4] pt-8">
-          <div class="w-10 h-10 rounded-lg bg-white border border-[#6f26de] flex items-center justify-center mb-5">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10A15.3 15.3 0 0112 2z"/></svg>
-          </div>
-          <h3 class="text-lg font-semibold mb-3 text-black">One continuous workflow</h3>
-          <p class="text-sm text-black leading-relaxed">Synthesize, sample, sequence, arrange, and perform inside one instrument instead of stitching together disconnected tools.</p>
-        </div>
-        <div class="border-t border-[#b4b4b4] pt-8">
-          <div class="w-10 h-10 rounded-lg bg-white border border-[#6f26de] flex items-center justify-center mb-5">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
-          </div>
-          <h3 class="text-lg font-semibold mb-3 text-black">Portable performance</h3>
-          <p class="text-sm text-black leading-relaxed">Physical controls, projects, presets, and Live&nbsp;&nbsp;FX keep the full creative and performance workflow inside the Vita.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Mission -->
-  <section class="border-t border-[#b4b4b4] bg-white fade-section">
-    <div class="w-full px-3 lg:px-16 py-24">
-      <div class="max-w-3xl mx-auto text-center">
-        <p class="text-xs font-semibold text-[#6f26de] tracking-[0.2em] uppercase mb-6 terminal-label">
-          <span class="term-slash text-[#b4b4b4]">/</span> <span class="term-text text-[#6f26de]" style="--char-count: 7">Mission</span> <span class="term-block text-[#6f26de]">■</span>
-        </p>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-6 text-black">From idea to performance, without leaving the instrument.</h2>
-        <p class="text-black max-w-xl mx-auto leading-relaxed text-sm sm:text-base">
-          Intermynd builds focused musical tools that keep the important actions together. DS-8 starts with rhythm and carries it through sound design, sampling, arrangement, performance, and capture.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Hardware in Development -->
-  <section id="development" class="border-t border-[#b4b4b4] bg-white scroll-mt-20 fade-section">
-    <div class="w-full px-3 lg:px-16 py-24">
-      <div class="max-w-3xl mx-auto text-center">
-        <p class="text-xs font-semibold text-[#6f26de] tracking-[0.2em] uppercase mb-6 terminal-label">
-          <span class="term-slash text-[#b4b4b4]">/</span> <span class="term-text text-[#6f26de]" style="--char-count: 14">In development</span> <span class="term-block text-[#6f26de]">■</span>
-        </p>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-6 text-black">Polydeck</h2>
-        <p class="text-black max-w-xl mx-auto mb-4 leading-relaxed text-sm sm:text-base">
-          We’re building a portable MIDI controller with a wide playing surface. Polydeck will connect to your setup over Bluetooth, USB MIDI, or TRS MIDI Type A.
-        </p>
-        <p class="text-black max-w-xl mx-auto mb-10 leading-relaxed text-sm sm:text-base">
-          We’ll share details on availability and any open-hardware plans as the design develops.
-        </p>
-        <a href="#polydeck" class="inline-flex items-center gap-2 px-6 py-3 bg-[#6f26de] text-white font-semibold rounded-full hover:bg-black transition-colors text-sm">
-          View Polydeck
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="film">
+        <a id="ems-film" href="https://www.youtube.com/watch?v=ZpetN8DMq_Q&amp;feature=youtu.be" target="_blank" rel="noopener noreferrer" aria-label="Play video — EMS keyboard-driven electronic music composition">
+          <img src="/img/ems-idea-to-groove.jpg" alt="Idea to groove in minutes" width="1920" height="1080" loading="lazy">
+          <span class="button button--light">{{ play() }} Play video</span>
         </a>
+        <iframe hidden title="EMS — Keyboard-Driven Electronic Music Composition"
+          data-video-embed="https://www.youtube-nocookie.com/embed/ZpetN8DMq_Q?autoplay=1&amp;playsinline=1"
+          width="1920" height="1080" referrerpolicy="strict-origin-when-cross-origin"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
+  <section id="approach" class="approach">
+    <div class="wrap split">
+      <div>
+        <p class="label">Our approach</p>
+        <h2 class="display">Keep the<br>loop going.</h2>
+      </div>
+      <div class="principles">
+        <div>
+          <h3>Play as you edit</h3>
+          <p>Change the kick on a PS Vita or try a new bass line on a Mac. Hear each change while the pattern plays.</p>
+        </div>
+        <div>
+          <h3>Stay in the instrument</h3>
+          <p>Record a sound, slice it into hits and arrange a performance. In DS-8, those steps all happen on the same handheld.</p>
+        </div>
+        <div>
+          <h3>Take the session with you</h3>
+          <p>Save sounds, patterns and performance settings together. Pick up where you left off, wherever you happen to be.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="development" class="development">
+    <div class="wrap split">
+      <img src="/pd12-closeup-white.jpg" alt="White Polydeck prototype with violet pad" loading="lazy">
+      <div>
+        <p class="label">In development</p>
+        <h2 class="display">Polydeck</h2>
+        <p>We’re building a portable MIDI controller with room for both hands. Connect over Bluetooth, USB MIDI or TRS MIDI Type A. We’ll share availability and any open-hardware plans as the design develops.</p>
+        <a href="#polydeck" class="button button--dark">View finishes {{ arrow("up") }}</a>
+      </div>
+    </div>
+  </section>
+  <dialog id="ems-player" aria-label="EMS video demo" class="m-auto w-[92vw] max-w-5xl max-h-[calc(100dvh-1rem)] bg-black text-white backdrop:bg-black/80">
+    <form method="dialog" class="flex items-center justify-between gap-2 px-4 text-xs">
+      <a target="_blank" rel="noopener noreferrer" class="py-4 underline underline-offset-4">Watch on YouTube</a>
+      <button type="submit" autofocus class="py-4 font-bold">Close ×</button>
+    </form>
+    <iframe
+      title="EMS — Electro Music System | Live Composition 001"
+      data-video-embed="https://www.youtube-nocookie.com/embed/TKniclDi1II?autoplay=1&amp;playsinline=1"
+      class="block w-full aspect-video max-h-[calc(100dvh-4rem)]"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+      allowfullscreen
+    ></iframe>
+  </dialog>
+</main>
 {% endblock %}
 
 {% block scripts %}{% include "partials/scripts-index.njk" %}{% endblock %}

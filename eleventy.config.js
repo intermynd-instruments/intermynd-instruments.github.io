@@ -31,6 +31,8 @@ const ROOT_IMAGES = [
 ];
 
 const MEDIA = [
+  "assets/fonts/IntermyndDisplay-Regular.woff2",
+  "img/intermynd-halftone.webp",
   "img/ds8-slicer.jpg",
   "img/psvita-jungle.jpg",
   "img/vid.mp4",
@@ -95,7 +97,6 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ CNAME: "CNAME" });
   eleventyConfig.addPassthroughCopy({ "assets/*.svg": "assets" });
   eleventyConfig.addPassthroughCopy({ "assets/trackspace-logo.png": "assets/trackspace-logo.png" });
-  eleventyConfig.addPassthroughCopy({ "assets/fonts/*.ttf": "assets/fonts" });
   eleventyConfig.addPassthroughCopy({
     [JETBRAINS_MONO]: "assets/fonts/jetbrains-mono-latin-wght-normal.woff2",
   });

@@ -1,32 +1,30 @@
-<header class="fixed top-0 left-0 right-0 z-50 bg-[#6f26de]">
-  <nav class="w-full px-3 lg:px-16 h-16 flex items-center justify-between">
-    <a href="/" class="flex items-center">
-      <img src="/assets/intermynd-combination-logo-white.svg" alt="Intermynd Instruments" class="h-8 w-auto">
+{% from "partials/icons.njk" import arrow %}
+<header class="masthead">
+  <nav class="wrap nav-bar" aria-label="Main">
+    <a href="/" class="brand-home" aria-label="Intermynd Instruments home">
+      <img src="/assets/intermynd-mark-white.svg" alt="" width="64" height="64">
     </a>
-    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-[#b4b4b4]">
-      {%- for link in navLinks %}
-      <a href="{{ link.href }}" class="hover:text-white transition-colors">{{ link.label }}</a>
-      {%- endfor %}
-    </div>
-    {% if navCta %}
-    <div class="hidden md:flex items-center gap-4">
-      <a href="{{ navCta.href }}"{% if navCta.external %} target="_blank" rel="noopener noreferrer"{% endif %} class="px-4 py-1.5 rounded-full border border-[#b4b4b4] text-white hover:border-white hover:text-white transition-all text-xs font-semibold tracking-wide uppercase">{{ navCta.label }}</a>
-    </div>
-    {% endif %}
-    <button id="menu-btn" class="md:hidden flex flex-col gap-1.5 w-7 h-7 justify-center items-end z-50" aria-label="Toggle menu">
-      <span class="hamburger-line hamburger-top block w-6 h-[2px] bg-white rounded-full"></span>
-      <span class="hamburger-line hamburger-mid block w-5 h-[2px] bg-white rounded-full"></span>
-      <span class="hamburger-line hamburger-bot block w-6 h-[2px] bg-white rounded-full"></span>
+    <button type="button" id="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
     </button>
-  </nav>
-  <div id="mobile-menu" class="hidden md:hidden border-t border-[#b4b4b4] bg-[#6f26de]">
-    <div class="px-6 py-6 flex flex-col gap-5 text-lg font-medium text-[#b4b4b4]">
+    <div id="nav-links">
       {%- for link in navLinks %}
-      <a href="{{ link.href }}" class="hover:text-white transition-colors" onclick="closeMenu()">{{ link.label }}</a>
+      <a href="{{ link.href }}">{{ link.label }}</a>
       {%- endfor %}
+    </div>
+    <div class="nav-extras">
       {% if navCta %}
-      <a href="{{ navCta.href }}"{% if navCta.external %} target="_blank" rel="noopener noreferrer"{% endif %} class="inline-flex self-start px-4 py-2 rounded-full border border-[#b4b4b4] text-white hover:border-white hover:text-white transition-all text-sm font-semibold tracking-wide uppercase" onclick="closeMenu()">{{ navCta.label }}</a>
+      <a href="{{ navCta.href }}"{% if navCta.external %} target="_blank" rel="noopener noreferrer"{% endif %} class="nav-cta">{{ navCta.label }} {{ arrow("out") }}</a>
+      {% else %}
+      <a href="{{ site.links.youtube }}" target="_blank" rel="noopener noreferrer" aria-label="Intermynd Instruments on YouTube">
+        <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 32 32 0 0 0 0 12c0 1.9.2 4 .5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1 32 32 0 0 0 0-11.6zM9.6 15.6V8.4l6.3 3.6z"/></svg>
+      </a>
+      <a href="{{ site.links.github }}" target="_blank" rel="noopener noreferrer" aria-label="Intermynd Instruments on GitHub">
+        <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .4a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.4.7-4.1-1.4-4.1-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7 0-.7 0-.7 1.2.1 1.9 1.3 1.9 1.3 1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6a4.8 4.8 0 0 1 1.3-3.2 4.5 4.5 0 0 1 .1-3.2s1-.3 3.3 1.2a12 12 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.4 1 .5 2.1.1 3.2a4.8 4.8 0 0 1 1.3 3.3c0 4.6-2.8 5.6-5.5 5.9.5.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 .4Z"/></svg>
+      </a>
+      <a class="nav-cta" href="{{ site.links.merch }}" target="_blank" rel="noopener noreferrer">Merch {{ arrow("out") }}</a>
       {% endif %}
     </div>
-  </div>
+  </nav>
 </header>

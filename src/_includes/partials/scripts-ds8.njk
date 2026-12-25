@@ -1,32 +1,39 @@
 <script>
-  const heroVideo = document.getElementById('hero-video');
-  if (heroVideo) {
-    const videoObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          heroVideo.play();
-          heroVideo.classList.remove('opacity-0');
-          videoObserver.unobserve(heroVideo);
-        }
-      });
-    }, { threshold: 0.3 });
-    videoObserver.observe(heroVideo);
-  }
+  const preview = document.getElementById("hero-video");
+  const toggle = document.getElementById("toggle-preview");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let autoPlay = !reducedMotion.matches;
 
-  const mediaSlot = document.getElementById('media-slot');
-  if (mediaSlot) {
-    mediaSlot.addEventListener('click', () => {
-      const embedUrl = mediaSlot.dataset.videoEmbed;
-      if (!embedUrl) return;
-      mediaSlot.outerHTML = `
-        <iframe
-          src="${embedUrl}"
-          title="DS-8 demo video"
-          class="absolute inset-0 h-full w-full"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-        ></iframe>
-      `;
-    });
+  function updateToggle() {
+    toggle.classList.toggle("playing", !preview.paused);
+    toggle.setAttribute("aria-label", (preview.paused ? "Play" : "Pause") + " interface preview");
   }
+  function startPreview() {
+    preview.play().catch(updateToggle);
+  }
+  toggle.hidden = false;
+  preview.addEventListener("play", updateToggle);
+  preview.addEventListener("pause", updateToggle);
+  toggle.addEventListener("click", () => {
+    autoPlay = preview.paused;
+    if (preview.paused) startPreview();
+    else preview.pause();
+  });
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) preview.pause();
+    else if (autoPlay) startPreview();
+  }).observe(preview);
+
+  const mediaSlot = document.getElementById("media-slot");
+  mediaSlot.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const frame = document.createElement("iframe");
+    frame.src = mediaSlot.dataset.videoEmbed;
+    frame.title = "DS-8 demo video";
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    mediaSlot.replaceWith(frame);
+    frame.focus();
+  });
 </script>

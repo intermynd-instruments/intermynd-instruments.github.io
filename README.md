@@ -24,18 +24,25 @@ templates, and a few build transforms finish the job:
   `src/_includes/partials/beacon.njk` when `cloudflareBeaconToken` is set in `src/_data/site.json`.
 
 The stylesheet is content-hashed to `/css/intermynd.<hash>.css` by `scripts/hash-css.js`; the hash
-also lands in `src/_data/css.json` for templates to reference. Fonts are self-hosted (JetBrains Mono
-via `@fontsource-variable`, the Intermynd branding TTF family) — no Google Fonts, no Tailwind Play
-CDN at runtime.
+also lands in `src/_data/css.json` for templates to reference. The site serves Intermynd Display and
+JetBrains Mono locally as WOFF2. Headings use Intermynd Display, labels and code use JetBrains Mono,
+and longer passages use the system sans-serif stack.
 
 Only files listed as passthrough copies reach the published site (CNAME, logos, fonts, the five root
 images, and selected media), so `.DS_Store`, unused fonts, and the 23 MB of unreferenced brand
-wallpapers never get published. See the commented wallpaper line in `eleventy.config.js`.
+wallpapers never get published. The homepage and DS-8 covers share one WebP export of the unlettered
+desktop halftone from Intermynd Instruments Wallpaper 4. Local builds and CI use the files in this
+repository without accessing iCloud.
 
-The EMS card uses `img/ems.png` and links to the original intro in its description. The dedicated
-section at `/#ems` uses `img/ems-idea-to-groove.jpg` as the poster for a separate walkthrough. Both
-videos load on demand and link directly to YouTube without JavaScript. Both Mac download buttons use
-`links.emsRelease` in `src/_data/site.json` to open the latest public GitHub release.
+The catalog renders all four products on the server. The software and hardware filters use each
+article's `data-type`. Following a link to a hidden product clears the filter. Polydeck's finish and
+close-up buttons control the same pair of product images.
+
+The hero and EMS card share the intro dialog, which stays available when filters hide EMS. The card
+links to the full workspace in `img/ems.png`. The dedicated section at `/#ems` uses
+`img/ems-idea-to-groove.jpg` as the poster for a separate walkthrough. Both videos load on demand
+and link directly to YouTube without JavaScript. Both Mac download buttons use `links.emsRelease` in
+`src/_data/site.json` to open the latest public GitHub release.
 
 ## Layout
 
@@ -48,7 +55,9 @@ src/
   manuals/          one .njk per manual version + latest.njk, permalinks preserve old URLs
   index.njk         homepage
   ds8.njk           DS-8 product page
-  css/intermynd.css Tailwind directives + the design system (formerly intermynd.css)
+  css/intermynd.css Tailwind entry point and shared styles
+  css/home.css      homepage and product catalog
+  css/ds8.css       DS-8 product page and manual styles
 ```
 
 ## Local development
@@ -56,7 +65,7 @@ src/
 Requires Node.js 20.19+ (Node 22 is used in CI and the development container).
 
 ```sh
-npm install
+npm ci
 npm run dev      # Tailwind watch + Eleventy dev server on http://localhost:8080
 npm run validate # formatting, lint, types, tests, coverage, and production build
 npm run build    # full production build into _site/

@@ -1,15 +1,15 @@
 <script>
-  // Both posters and text links still work as normal YouTube links without JS.
+  // Retain normal external links for modified clicks and browsers without JS.
   function onVideoClick(link, play) {
-    link.addEventListener('click', (event) => {
+    link.addEventListener("click", (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       play();
     });
   }
 
-  const poster = document.getElementById('ems-film');
-  const film = document.querySelector('#ems iframe');
+  const poster = document.getElementById("ems-film");
+  const film = document.querySelector("#ems iframe");
   onVideoClick(poster, () => {
     poster.hidden = true;
     film.hidden = false;
@@ -17,58 +17,72 @@
     film.focus();
   });
 
-  const demo = document.getElementById('ems-demo');
-  const player = document.getElementById('ems-player');
-  if (demo && player?.showModal) {
-    const frame = player.querySelector('iframe');
-    player.querySelector('a').href = demo.href;
-    demo.setAttribute('aria-haspopup', 'dialog');
-    onVideoClick(demo, () => {
-      // Stop the feature before starting the intro so their audio can't overlap.
-      film.removeAttribute('src');
-      film.hidden = true;
-      poster.hidden = false;
-      player.showModal();
-      frame.src = frame.dataset.videoEmbed;
+  const player = document.getElementById("ems-player");
+  if (player?.showModal) {
+    const frame = player.querySelector("iframe");
+    document.querySelectorAll("[data-intro]").forEach((link) => {
+      link.setAttribute("aria-haspopup", "dialog");
+      onVideoClick(link, () => {
+        film.removeAttribute("src");
+        film.hidden = true;
+        poster.hidden = false;
+        player.querySelector("a").href = link.href;
+        player.showModal();
+        frame.src = frame.dataset.videoEmbed;
+      });
     });
-    player.addEventListener('click', (event) => {
+    player.addEventListener("click", (event) => {
       if (event.target === player) player.close();
     });
-    player.addEventListener('close', () => frame.removeAttribute('src'));
+    player.addEventListener("close", () => frame.removeAttribute("src"));
   }
 
-  // Polydeck finish switcher
-  document.querySelectorAll('.polydeck-group').forEach(group => {
-    group.addEventListener('click', (e) => {
-      const dot = e.target.closest('.color-dot');
-      if (!dot) return;
-      const color = dot.dataset.color;
-      group.querySelectorAll('.color-dot').forEach(d => d.classList.remove('ring-2', 'ring-[#6f26de]'));
-      dot.classList.add('ring-2', 'ring-[#6f26de]');
-      const top = group.querySelector('.polydeck-top');
-      const closeup = group.querySelector('.polydeck-closeup');
-      if (color === 'white') {
-        top.src = '/pd12-top-white.jpg';
-        closeup.src = '/pd12-closeup-white.jpg';
-      } else {
-        top.src = '/pd12-top.jpeg';
-        closeup.src = '/pd12-closeup.jpeg';
-      }
+  const filters = document.querySelector(".filters");
+  const products = document.querySelectorAll(".product");
+  function filterProducts(type) {
+    filters.querySelectorAll("button").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.filter === type));
     });
+    products.forEach((product) => {
+      product.hidden = type !== "all" && product.dataset.type !== type;
+    });
+  }
+  filters.hidden = false;
+  filters.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-filter]");
+    if (button) filterProducts(button.dataset.filter);
   });
 
-  // Mobile image cycle for Polydeck
-  if ('ontouchstart' in window || window.innerWidth < 768) {
-    const group = document.querySelector('.polydeck-group');
-    if (group) {
-      const top = group.querySelector('.polydeck-top');
-      const closeup = group.querySelector('.polydeck-closeup');
-      let showing = true;
-      setInterval(() => {
-        showing = !showing;
-        top.style.opacity = showing ? '1' : '0';
-        closeup.style.opacity = showing ? '0' : '1';
-      }, 2000);
+  // Restore cards before the browser follows a deep link, including history navigation.
+  function revealProduct(hash) {
+    const target = document.getElementById(hash.slice(1));
+    if (target?.closest(".product[hidden]")) {
+      filterProducts("all");
+      target.scrollIntoView();
     }
   }
+  window.addEventListener("hashchange", () => revealProduct(location.hash));
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", () => revealProduct(link.hash));
+  });
+
+  const polydeck = document.getElementById("polydeck");
+  const topView = polydeck.querySelector(".polydeck-top");
+  const detailView = polydeck.querySelector(".polydeck-closeup");
+  const zoom = polydeck.querySelector(".detail");
+  const finishes = polydeck.querySelectorAll("[data-color]");
+  finishes.forEach((button) => {
+    button.addEventListener("click", () => {
+      finishes.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+      const white = button.dataset.color === "white";
+      topView.src = white ? "/pd12-top-white.jpg" : "/pd12-top.jpeg";
+      detailView.src = white ? "/pd12-closeup-white.jpg" : "/pd12-closeup.jpeg";
+      topView.alt = white ? "White Polydeck controller" : "Black Polydeck controller";
+    });
+  });
+  zoom.addEventListener("click", () => {
+    topView.hidden = !topView.hidden;
+    detailView.hidden = !topView.hidden;
+    zoom.setAttribute("aria-pressed", String(topView.hidden));
+  });
 </script>
