@@ -1,18 +1,34 @@
 ---json
 {
-  "title": "DS-8 Drumstream - Intermynd Instruments",
-  "description": "DS-8 Drumstream is a homebrew drum synthesizer, sampler, and groovebox for modified PS Vita systems.",
+  "title": "DS-8 Drumstream for PS Vita - Intermynd Instruments",
+  "description": "DS-8 Drumstream is a homebrew groovebox for PS Vita. Make music with eight audio tracks, eight MIDI tracks, six sampler engines and two DJ decks.",
   "ogTitle": "DS-8 Drumstream - Homebrew groovebox for PS Vita",
-  "ogDescription": "Eight drum tracks, sampling, USB multitrack audio, arranger mode, Live FX, Step FX, and portable sequencing on modified PS Vita systems.",
-  "ogImage": "/ds8.png",
-  "twitterTitle": "DS-8 Drumstream - Homebrew groovebox for PS Vita",
-  "twitterDescription": "A PS Vita groovebox with synthesis, sampling, USB multitrack audio, arranger mode, and live performance effects.",
+  "ogImage": "/img/ds8-grid.jpg",
   "permalink": "/ds8.html",
   "preloadDisplayFont": true,
+  "walkthrough": {
+    "id": "gSUjSdJLSjo",
+    "chapters": [
+      [0, 12, "Phrase Generator"],
+      [1, 55, "Step Automation"],
+      [2, 29, "Snapshot locks"],
+      [3, 14, "MIDI FX"],
+      [4, 13, "One-shot banks"],
+      [4, 57, "Playlist overrides"],
+      [5, 47, "External MIDI tracks"],
+      [7, 1, "USB Host Mode"],
+      [7, 28, "Wi-Fi updates"],
+      [7, 58, "DJ controller mapping"]
+    ]
+  },
   "navLinks": [
     {
       "href": "/#products",
       "label": "Products"
+    },
+    {
+      "href": "#overview",
+      "label": "Sequencer"
     },
     {
       "href": "#sampler",
@@ -20,15 +36,15 @@
     },
     {
       "href": "#features",
-      "label": "Features"
+      "label": "Arrangement"
+    },
+    {
+      "href": "#live",
+      "label": "DJ & USB"
     },
     {
       "href": "/ds8/manual.html",
       "label": "Manual"
-    },
-    {
-      "href": "#disclaimer",
-      "label": "Disclaimer"
     }
   ],
   "navCta": {
@@ -42,7 +58,11 @@
       "links": [
         {
           "href": "#overview",
-          "label": "Overview"
+          "label": "Sequencer"
+        },
+        {
+          "href": "#walkthrough",
+          "label": "Video walkthrough"
         },
         {
           "href": "#sampler",
@@ -50,7 +70,11 @@
         },
         {
           "href": "#features",
-          "label": "Features"
+          "label": "Arrangement"
+        },
+        {
+          "href": "#live",
+          "label": "DJ & USB"
         },
         {
           "href": "/ds8/manual.html",
@@ -107,19 +131,19 @@
   <section class="ds8-cover">
     <div class="wrap split">
       <div>
-        <p class="label">Groovebox &nbsp;/&nbsp; PS Vita</p>
-        <h1 class="display">DS-8<br>Drumstream</h1>
-        <p>Turn a modified PS Vita into an eight-track drum synthesizer, sampler and live performance instrument.</p>
+        <p class="label">PS Vita homebrew &nbsp;/&nbsp; v0.9</p>
+        <h1 class="display">DS-8<br> Drumstream</h1>
+        <p>A handheld groovebox with eight audio tracks, eight MIDI tracks and two DJ decks. Sample a break, sequence your synths and mix a live set.</p>
         <div class="actions">
           <a href="{{ site.links.itch }}" target="_blank" rel="noopener noreferrer" class="button button--violet">Download on Itch.io {{ download() }}</a>
           <a href="/ds8/manual.html" class="button button--outline">User manual {{ arrow() }}</a>
         </div>
-        <a class="homebrew-link" href="#disclaimer">Independent homebrew software · Check requirements</a>
+        <a class="walkthrough-link" href="#walkthrough">{{ play() }} Watch the v0.9 walkthrough</a>
       </div>
       <div class="ds8-preview">
-        <video id="hero-video" poster="/ds8.png" muted playsinline loop preload="none" width="960" height="540" aria-label="DS-8 Drumstream interface preview">
-          <source src="/img/vid.webm" type="video/webm">
-          <source src="/img/vid.mp4" type="video/mp4">
+        <video id="hero-video" poster="/img/ds8-grid.jpg" muted playsinline loop preload="none" width="1440" height="810" aria-label="DS-8 Drumstream sequencer, Phrase Generator, Playlist and DJ Mode preview">
+          <source src="/img/ds8-preview.webm" type="video/webm">
+          <source src="/img/ds8-preview.mp4" type="video/mp4">
         </video>
         <button type="button" hidden id="toggle-preview" aria-label="Play interface preview">
           <span>{{ play() }}</span>
@@ -132,61 +156,91 @@
   <section id="overview" class="ds8-section">
     <div class="wrap split">
       <div>
-        <p class="label">Overview</p>
-        <h2 class="display">From hit<br>to pattern</h2>
-        <p>Dial in a kick, record a sample and place your first steps. Keep the pattern running as you edit sounds, automate parameters and try Step FX.</p>
+        <p class="label">Sequencer</p>
+        <h2 class="display">8 audio tracks<br>8 MIDI tracks</h2>
+        <p>Loop a 16-step bass line on an external synth against a 64-step drum pattern on the Vita. The two banks launch together. Set each to 16, 32 or 64 steps.</p>
       </div>
       <div class="ds8-list">
         <div>
-          <h3>Real-time synthesis</h3>
-          <p>Shape kicks, snares, toms, zaps, hi-hats and FM voices with controls for tuning, weight, noise and decay.</p>
+          <h3>Drums and synths</h3>
+          <p>Tune an FM kick, shorten the snare decay and give the hi-hats their own swing. Add a bass line, chords or a vocoder part on the next track.</p>
         </div>
         <div>
-          <h3>64-step sequencer</h3>
-          <p>Build patterns up to 64 steps long. Add variation with conditions, generation, automation, mute and solo.</p>
+          <h3>Phrase mode</h3>
+          <p>Generate a bass line or melody on Analog, SH-01, Mono or Isocore. Try variations on your own notes, adjust density and rotation, then compare with the original.</p>
         </div>
         <div>
-          <h3>Record and resample</h3>
-          <p>Use the Vita microphone, import a recording or resample the running groove directly into the SP track.</p>
+          <h3>External MIDI</h3>
+          <p>Choose Mono, Poly or Drums. Lock any of 12 MIDI CCs per track to a step, or send bank and program changes. Profiles include the TR-08, SH-01A and TORAIZ AS-1.</p>
         </div>
         <div>
-          <h3>Projects and presets</h3>
-          <p>Preview presets before loading them. Save sounds, patterns, arrangements and performance settings together.</p>
+          <h3>MIDI FX</h3>
+          <p>Chain the arpeggiator and Random in three reorderable slots. Lock the arp rate or gate to a step, then vary the accents as the pattern repeats.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="wrap ds8-film">
-    <a id="media-slot" href="https://www.youtube.com/watch?v=CkVb2TvM700" aria-label="Play DS-8 demo video"
-      data-video-embed="https://www.youtube.com/embed/CkVb2TvM700?rel=0&amp;modestbranding=1&amp;playsinline=1&amp;autoplay=1">
-      <img src="/img/ds8-slicer.jpg" alt="The DS-8 slice editor on PS Vita" loading="lazy">
-      <span class="button button--light">{{ play() }} Play demo</span>
-    </a>
-  </div>
+  <section id="walkthrough" aria-labelledby="walkthrough-title">
+    <div class="wrap split">
+      <div>
+        <p class="label">Video walkthrough &nbsp;/&nbsp; 8:53</p>
+        <h2 class="display" id="walkthrough-title">Inside v0.9</h2>
+        <p>Follow the on-screen Vita controls through <i>Night Relay II</i>, a 24-pattern electro track made entirely in DS-8 Drumstream.</p>
+        <div class="ds8-film" data-video-embed="https://www.youtube-nocookie.com/embed/{{ walkthrough.id }}?rel=0&amp;playsinline=1&amp;autoplay=1">
+          <a href="https://www.youtube.com/watch?v={{ walkthrough.id }}" data-start="0" aria-label="Play the full DS-8 Drumstream v0.9 walkthrough">
+            <img src="/img/ds8-walkthrough.webp" alt="" width="1440" height="810" loading="lazy">
+            <span class="button button--light">{{ play() }} Play video</span>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h3 class="label">Jump to a chapter</h3>
+        <ol class="ds8-chapters">
+          {% for minute, second, topic in walkthrough.chapters %}
+          {% set start = minute * 60 + second %}
+          <li>
+            <a href="https://www.youtube.com/watch?v={{ walkthrough.id }}&amp;t={{ start }}s" data-start="{{ start }}">
+              <span>{{ minute }}:{% if second < 10 %}0{% endif %}{{ second }}</span> {{ topic }} {{ play() }}
+            </a>
+          </li>
+          {% endfor %}
+        </ol>
+        <a class="youtube-link" href="https://www.youtube.com/watch?v={{ walkthrough.id }}" target="_blank" rel="noopener noreferrer">Watch on YouTube {{ arrow("out") }}</a>
+      </div>
+    </div>
+  </section>
 
   <section id="sampler" class="ds8-section">
     <div class="wrap split">
       <div>
-        <p class="label">Sampler &nbsp;/&nbsp; SP track</p>
-        <h2 class="display">Slice and<br>resample</h2>
-        <p>Capture the sound around you, then put it back into the pattern.</p>
+        <p class="label">Sampler &nbsp;/&nbsp; Six engines</p>
+        <h2 class="display">Record, slice<br>and resample</h2>
+        <p>Record with the Vita mic or resample a pattern before or after effects. Preview a long WAV or AIFF file and take up to 15 seconds from the playhead.</p>
         <div class="ds8-list">
           <div>
-            <h3>Waveform editor</h3>
-            <p>Inspect, trim and crop recordings directly on the Vita.</p>
+            <h3>One Shot</h3>
+            <p>Load 64 samples per track in four banks of 16. Pick a bank and a hit for each step.</p>
           </div>
           <div>
-            <h3>Slice editor</h3>
-            <p>Detect transients, slice to a grid and shape each slice with ADSR and reverse playback.</p>
+            <h3>Beat Slicer</h3>
+            <p>Slice a one-shot at transients or on a grid. Reverse individual hits, or switch back to the original sample banks.</p>
           </div>
           <div>
-            <h3>Tone controls</h3>
-            <p>Adjust bass, mid and treble, then apply low-pass or high-pass filtering.</p>
+            <h3>Melodic</h3>
+            <p>Fine-tune a recording and play it chromatically. Preview notes before placing them on the grid.</p>
           </div>
           <div>
-            <h3>One-shot mode</h3>
-            <p>Trigger individual drum hits, stabs or captured phrases as you perform.</p>
+            <h3>Looper</h3>
+            <p>Keep 16 stereo loops on a track. Set each loop’s tempo and crop points, then switch loops per step.</p>
+          </div>
+          <div>
+            <h3>PCM Poly</h3>
+            <p>Play SoundFont instruments and drum kits. Change the instrument or chord voicing on any step.</p>
+          </div>
+          <div>
+            <h3>Granular</h3>
+            <p>Stretch a tiny fragment into a playable pad. Modulate grain position, size and density as you hold a chord.</p>
           </div>
         </div>
       </div>
@@ -196,24 +250,52 @@
 
   <section id="features" class="ds8-section">
     <div class="wrap">
-      <p class="label">Performance features</p>
-      <h2 class="display">From pattern to set</h2>
+      <p class="label">Automation &amp; arrangement</p>
+      <h2 class="display">Shape the song</h2>
       <div class="ds8-list">
         <div>
-          <h3>Arranger mode</h3>
-          <p>Build songs from patterns, set repeats, launch sections and manage lane mutes from one performance view.</p>
+          <h3>Step Automation</h3>
+          <p>Open the filter for one note or add a snare roll on every fourth pass. Set probability, ratchets and microtiming per step.</p>
+        </div>
+        <div>
+          <h3>Snapshot locks</h3>
+          <p>Save eight sounds per track. Lock a snapshot to a step for an instant switch or a timed morph. Use Scene Morphing to move several tracks together.</p>
+        </div>
+        <div>
+          <h3>Playlist overrides</h3>
+          <p>Keep the verse playing and bring in just the chorus hi-hats for one row. Each audio and FX lane can borrow a different pattern.</p>
         </div>
         <div>
           <h3>Live FX</h3>
-          <p>Use the XY area for real-time effects including BPM-synced delay, DUCKER, repeat, comb and DJ filter.</p>
+          <p>Use the touchscreen or analog stick to sweep the DJ filter, play the comb filter, throw in a delay or repeat a beat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="live" class="ds8-live">
+    <div class="wrap">
+      <div class="split">
+        <img src="/img/ds8-dj.webp" alt="Two synchronized waveforms above the crossfader and Live FX controls in DJ Mode" width="1440" height="816" loading="lazy">
+        <div>
+          <h2 class="display">DJ Mode</h2>
+          <p>Stream two full-length WAV or AIFF tracks alongside the sequencer. Set hot cues, loop on the beat and record a pattern straight into either deck. Keep the decks playing while you switch projects.</p>
+          <h2 class="display">USB Host Mode</h2>
+          <p>Connect a compatible USB interface directly to the Vita. Send the main mix to outputs 1/2 and cue the next track on 3/4. With a stereo interface, cue through the Vita headphone jack.</p>
+        </div>
+      </div>
+      <div class="ds8-list">
+        <div>
+          <h3>DJ controllers</h3>
+          <p>Assign a fader or button with MIDI Learn. Built-in mappings cover the Korg KAOSS DJ and Pioneer DDJ-SB, DDJ-SB2 and DDJ-SB3.</p>
         </div>
         <div>
-          <h3>USB multitrack out</h3>
-          <p>Use the companion USB plugin to send individual drum tracks to a recorder or DAW for mixing and processing.</p>
+          <h3>Ableton Link &amp; MIDI clock</h3>
+          <p>Sync tempo and beat phase over Wi-Fi with Ableton Link. Send or follow MIDI clock and choose whether to sync start and stop.</p>
         </div>
         <div>
-          <h3>USB audio sampling</h3>
-          <p>Bring external audio into the sampler over USB with the same plugin. Record, trim, slice and resample it on the Vita.</p>
+          <h3>USB multitrack recording</h3>
+          <p>Switch to computer mode to record the stereo mix and eight individual tracks in your DAW. Send stereo audio back to the Vita sampler over the same cable.</p>
         </div>
       </div>
     </div>
@@ -224,13 +306,13 @@
       <div>
         <p class="label">Documentation</p>
         <h2 class="display">User manual</h2>
-        <p>Start with installation and USB setup, look up the controls or dive into sequencing, sampling and arranging.</p>
+        <p>Start with the built-in tutorial, then use the manual to look up the new Step Automation shortcuts, generate a phrase or set up your first MIDI track.</p>
         <a href="/ds8/manual.html" class="button button--light">Open manual {{ arrow() }}</a>
       </div>
       <div>
         <p class="label">Open source</p>
         <h2 class="display">USB plugin</h2>
-        <p>The companion PS Vita USB Audio + MIDI plugin is open source. Explore the code or extend USB audio work on the Vita.</p>
+        <p>USB audio and MIDI use the open-source plugin included with DS-8. Install the matching version manually and reboot. For Host Mode on a handheld Vita, use an OTG cable and external power for your gear.</p>
         <a href="{{ site.links.usbPlugin }}" target="_blank" rel="noopener noreferrer" class="button button--outline">View plugin on GitHub {{ arrow("out") }}</a>
       </div>
     </div>
@@ -239,7 +321,7 @@
   <section id="disclaimer">
     <div class="wrap split">
       <div>
-        <p class="label">Free download</p>
+        <p class="label">Free download &nbsp;/&nbsp; Homebrew</p>
         <h2 class="display">Get DS-8<br>for PS Vita</h2>
         <div class="actions">
           <a href="{{ site.links.itch }}" target="_blank" rel="noopener noreferrer" class="button button--violet">Download on Itch.io {{ download() }}</a>
@@ -247,14 +329,13 @@
         </div>
       </div>
       <div class="requirements">
-        <h3>Homebrew requirements and disclaimer</h3>
-        <p>DS-8 Drumstream is closed-source homebrew software and requires a modified PS Vita capable of installing <code>.vpk</code> files.
-        </p>
+        <h3>Installation and Wi-Fi updates</h3>
+        <p>DS-8 Drumstream is independent, closed-source homebrew for PS Vita. Install the <code>.vpk</code> with VitaShell. Open <strong>Settings → Updates</strong> over Wi-Fi to install new releases, enable daily checks or try a Nightly build.</p>
+        <p>Upgrading from v0.8? Back up your projects, presets and audio first. Use <strong>Save As</strong> in v0.9 to keep your originals. If you use USB audio or MIDI, replace the optional plugin with the copy in the download and reboot.</p>
+        <p>DS-8 is in active development. Performance, controls and project compatibility may change between releases.</p>
         <p>
           DS-8 Drumstream and Intermynd Instruments are not affiliated with, sponsored by, endorsed by, or connected to Sony Interactive Entertainment, Sony Group Corporation, PlayStation, or PS Vita trademarks. Product names and trademarks belong to their respective owners and are used only to describe platform compatibility.
         </p>
-        <p>
-          DS-8 is in active development. Bugs, rough edges, performance behavior, audio behavior, project compatibility, and controls may change in future releases.</p>
       </div>
     </div>
   </section>

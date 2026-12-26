@@ -114,6 +114,9 @@ body {
   margin-left: .5rem;
 }
 #menu-btn { display: none; }
+@media (min-width: 901px) and (max-width: 1024px) {
+  #nav-links:has(> a:nth-child(6)) { gap: 1rem; font-size: .9rem; }
+}
 @media (max-width: 900px) {
   :root { --header: 4rem; }
   #menu-btn {

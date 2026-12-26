@@ -44,6 +44,12 @@ links to the full workspace in `img/ems.png`. The dedicated section at `/#ems` u
 and link directly to YouTube without JavaScript. Both Mac download buttons use `links.emsRelease` in
 `src/_data/site.json` to open the latest public GitHub release.
 
+The DS-8 page uses a silent local preview. The catalog image and preview share the console outline
+in `assets/ds8-shell.svg`. Keep the console aligned in both 16:9 frames when replacing the media.
+The `walkthrough` data in `src/ds8.njk` stores the YouTube ID and chapters as
+`[minute, second, title]`. Each chapter links directly to its timestamp and loads the embedded
+player only on request.
+
 ## Layout
 
 ```

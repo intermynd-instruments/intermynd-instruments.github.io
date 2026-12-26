@@ -7,10 +7,22 @@
 .ds8-cover .actions, #disclaimer .actions { gap: 1rem; margin-top: 2rem; }
 
 .ds8-cover .label { color: #c7aaff; }
-.homebrew-link { display: inline-block; font-size: .82rem; margin-top: 1.5rem; color: #ded4ef; }
-.homebrew-link:hover, #disclaimer a:not(.button):hover, .manual-version-panel a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.walkthrough-link, .youtube-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: .95rem;
+  margin-top: 1.5rem;
+  color: #ded4ef;
+}
+.walkthrough-link:hover, .youtube-link:hover, #disclaimer a:not(.button):hover, .manual-version-panel a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ds8-cover:not(.manual-cover) {
+  background-image: linear-gradient(100deg, #000 5%, #000e 35%, #0002 85%), url("/img/intermynd-halftone.webp");
+}
 .ds8-preview { position: relative; }
-.ds8-preview video { width: 100%; background: black; aspect-ratio: 16/9; object-fit: contain; }
+/* Let the halftone continue around the console in both 16:9 captures. */
+.ds8-preview video, .art-ds8 img { mask: url("/assets/ds8-shell.svg") center / contain no-repeat; }
+.ds8-preview video { width: 100%; aspect-ratio: 16/9; }
 #toggle-preview {
   position: absolute;
   display: grid;
@@ -33,26 +45,49 @@
 .ds8-list { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2rem 1.7rem; }
 .ds8-list > div { border-top: 1px solid #d0cfd5; padding-top: 1.15rem; }
 .ds8-list h3, .requirements h3 { font-size: 1.3rem; line-height: 1.25; font-weight: 600; letter-spacing: -.025em; }
-.ds8-section .ds8-list p {
+.ds8-section .ds8-list p, .ds8-live .ds8-list p {
   margin-top: .7rem;
   font-size: 1rem;
   line-height: 1.55;
   color: #505054;
 }
-.ds8-film { padding-block: 3rem; max-width: 66rem; }
+#walkthrough .split { grid-template-columns: 1.3fr .7fr; }
+.ds8-film { margin-top: 2rem; }
 .ds8-film a { display: grid; place-items: center; position: relative; aspect-ratio: 16/9; }
 .ds8-film img { width: 100%; }
 .ds8-film a:hover .button { background: #e4d5ff; }
 .ds8-film a .button { position: absolute; }
 .ds8-film iframe { aspect-ratio: 16/9; width: 100%; }
+.ds8-chapters { margin-top: 1.2rem; border-bottom: 1px solid var(--line); }
+.ds8-chapters a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3rem;
+  padding-block: .55rem;
+  border-top: 1px solid var(--line);
+}
+.ds8-chapters span { color: #c7aaff; font: 500 .85rem var(--font-sans); }
+.ds8-chapters svg { margin-left: auto; flex: none; width: .8rem; }
+.ds8-chapters a:hover { color: #c7aaff; }
 #sampler .split { grid-template-columns: 1.1fr .9fr; }
 .ds8-photo { width: 100%; height: 100%; object-fit: cover; border-radius: 1rem; max-height: 43rem; }
 #features { border-top: 1px solid var(--color-divider); padding-block: var(--section); }
 #features .ds8-list { grid-template-columns: repeat(4, 1fr); }
 #features .ds8-list, #sampler .ds8-list { margin-top: 2.5rem; }
+.ds8-live { padding-bottom: var(--section); }
+.ds8-live .split { grid-template-columns: 1.1fr .9fr; padding-bottom: clamp(2.25rem, 4vw, 4rem); }
+.ds8-live .display { font-size: clamp(2rem, 3.35vw, 3.8rem); }
+.ds8-live p + .display { margin-top: 2.5rem; }
+.ds8-live .display + p { margin-top: 1rem; }
+.ds8-live .ds8-list { grid-template-columns: repeat(3, 1fr); }
+.ds8-live .ds8-list > div { border-color: var(--line); }
+.ds8-live .ds8-list p { color: var(--secondary); }
 .ds8-resources { background: var(--color-primary); }
 .ds8-resources .label { color: white; }
 .ds8-resources .split { align-items: start; grid-template-columns: 1fr 1fr; }
+.ds8-resources .split > div { display: flex; flex-direction: column; align-items: flex-start; height: 100%; }
+.ds8-resources .split p:not(.label) { flex: 1; }
 #disclaimer .requirements p, .manual-cover .manual-version-panel p {
   color: var(--secondary);
   font-size: .95rem;
@@ -62,14 +97,21 @@
 #disclaimer a, .manual-version-panel a { display: inline-flex; gap: .5rem; align-items: center; }
 @media (max-width: 1100px) {
   #features .ds8-list { grid-template-columns: 1fr 1fr; }
-  #sampler .ds8-list { grid-template-columns: 1fr; gap: 1.2rem; }
+  #walkthrough .split { grid-template-columns: 1.2fr .8fr; }
+}
+@media (min-width: 851px) and (max-width: 1100px) {
+  .ds8-cover:not(.manual-cover) .actions { gap: .6rem; }
+  .ds8-cover:not(.manual-cover) .button { padding-inline: .8rem; font-size: .8rem; gap: .4rem; }
 }
 @media (max-width: 850px) {
-  #sampler .split, .ds8-resources .split { grid-template-columns: 1fr; }
+  #sampler .split, #walkthrough .split, .ds8-live .split, .ds8-resources .split { grid-template-columns: 1fr; }
+  .ds8-live .ds8-list { grid-template-columns: 1fr; gap: 1.2rem; }
+  .ds8-cover:not(.manual-cover) {
+    background-image: linear-gradient(#000 5%, #000e 45%, #0002 95%), url("/img/intermynd-halftone.webp");
+  }
   .ds8-cover .split { gap: 2.5rem; }
   .ds8-cover .display { font-size: clamp(2.75rem, 11vw, 5rem); }
   .ds8-photo { height: min(80vw, 30rem); }
-  .ds8-film { padding-block: 1.5rem; }
 }
 @media (max-width: 580px) {
   #features .ds8-list, .ds8-list { grid-template-columns: 1fr; gap: 1.2rem; }

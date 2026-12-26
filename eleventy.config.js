@@ -33,10 +33,12 @@ const ROOT_IMAGES = [
 const MEDIA = [
   "assets/fonts/IntermyndDisplay-Regular.woff2",
   "img/intermynd-halftone.webp",
-  "img/ds8-slicer.jpg",
+  "img/ds8-grid.jpg",
+  "img/ds8-preview.mp4",
+  "img/ds8-preview.webm",
+  "img/ds8-walkthrough.webp",
+  "img/ds8-dj.webp",
   "img/psvita-jungle.jpg",
-  "img/vid.mp4",
-  "img/vid.webm",
   "img/ems.png",
   "img/ems-idea-to-groove.jpg",
 ];
