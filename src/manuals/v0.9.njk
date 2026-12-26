@@ -1,0 +1,790 @@
+---json
+{
+  "title": "DS-8 Drumstream User Manual v0.9 - Intermynd Instruments",
+  "description": "PS Vita controls and workflows for DS-8 Drumstream v0.9, including MIDI tracks, Phrase mode, sampling, Playlist overrides, DJ Mode and Wi-Fi updates.",
+  "twitterTitle": "DS-8 Drumstream User Manual v0.9",
+  "editions": [
+    "0.9",
+    "latest"
+  ],
+  "pagination": {
+    "data": "editions",
+    "size": 1,
+    "alias": "manualVersion"
+  },
+  "permalink": "{% if manualVersion == 'latest' %}/ds8/manual.html{% else %}/ds8-manual-v{{ manualVersion }}.html{% endif %}",
+  "eleventyComputed": {
+    "panelEyebrow": "{% if manualVersion == 'latest' %}Latest manual{% else %}Versioned manual{% endif %}"
+  },
+  "heroLede": "Build a pattern, sequence external instruments and mix two decks on PS Vita. Find the controls for each step, from your first trigger to a live set.",
+  "blurb": "Version 0.9 adds eight MIDI tracks, Phrase mode, snapshot locks, 64 one-shots per track, Playlist overrides and DJ controller mapping.",
+  "footerNote": "DS-8 Drumstream user manual v0.9.",
+  "toc": [
+    {
+      "href": "#whats-new-v0-9",
+      "label": "What's New in v0.9"
+    },
+    {
+      "href": "#upgrade",
+      "label": "Upgrading from v0.8.x"
+    },
+    {
+      "href": "#vita-updates",
+      "label": "Wi-Fi Updates"
+    },
+    {
+      "href": "#core-ideas",
+      "label": "Core Ideas"
+    },
+    {
+      "href": "#starting-and-moving-around",
+      "label": "Starting and Moving Around"
+    },
+    {
+      "href": "#transport",
+      "label": "Transport"
+    },
+    {
+      "href": "#settings-and-projects",
+      "label": "Settings and Projects"
+    },
+    {
+      "href": "#usb-audio-and-midi",
+      "label": "USB Audio and MIDI"
+    },
+    {
+      "href": "#performance-and-credits",
+      "label": "Performance and Credits"
+    },
+    {
+      "href": "#sequencer",
+      "label": "Sequencer"
+    },
+    {
+      "href": "#midi-tracks",
+      "label": "MIDI Tracks"
+    },
+    {
+      "href": "#midi-fx",
+      "label": "MIDI FX and ARP"
+    },
+    {
+      "href": "#step-automation",
+      "label": "Step Automation"
+    },
+    {
+      "href": "#snapshot-locks",
+      "label": "Snapshot locks"
+    },
+    {
+      "href": "#phrase-mode",
+      "label": "Phrase Mode"
+    },
+    {
+      "href": "#voice-editing",
+      "label": "Voice Editing"
+    },
+    {
+      "href": "#sampler-workflow",
+      "label": "Sampler Workflow"
+    },
+    {
+      "href": "#one-shot-banks",
+      "label": "One-shot banks"
+    },
+    {
+      "href": "#playlist-and-performance",
+      "label": "Playlist and Performance"
+    },
+    {
+      "href": "#dj-mode",
+      "label": "DJ Mode"
+    },
+    {
+      "href": "#dj-midi-mapping",
+      "label": "DJ MIDI Mapping"
+    },
+    {
+      "href": "#fast-workflows",
+      "label": "Fast Workflows"
+    },
+    {
+      "href": "#quick-reference",
+      "label": "Quick Reference"
+    }
+  ]
+}
+---
+{% extends "layouts/manual.njk" %}
+
+{% block article %}
+{% raw %}
+<p id="ds-8-user-manual">This guide uses the PS Vita controls. Move the focus with the D-pad and check the bottom of the screen for the actions available on the selected control.</p>
+
+<section class="manual-release-summary" aria-labelledby="whats-new-v0-9">
+  <p class="manual-release-summary-label">DS-8 Drumstream for PS Vita</p>
+  <h2 id="whats-new-v0-9">What's New in v0.9</h2>
+  <p><strong>Step Automation shortcuts have changed.</strong> Tap <code>L</code> or <code>R</code> to move one step. Hold <code>SELECT</code> and press <code>L</code> or <code>R</code> to switch tabs. For fine adjustments, hold <code>CROSS</code> and press left or right.</p>
+  <ul>
+    <li><a href="#midi-tracks">Sequence external gear</a> on eight MIDI tracks alongside the eight Audio tracks. Send notes, chords, drum hits, CC values and patch changes.</li>
+    <li><a href="#phrase-mode">Build a Phrase</a> from a preset or your own lane. Switch between the two versions as you listen.</li>
+    <li><a href="#midi-fx">Combine ARP and Random</a> in three MIDI FX slots. Use <a href="#snapshot-locks">snapshot locks</a> to change a track's sound on specific steps.</li>
+    <li><a href="#playlist-and-performance">Mix patterns in a Playlist row</a> by choosing a separate pattern for each Audio lane and the FX lane.</li>
+    <li><a href="#one-shot-banks">Play up to 64 one-shots per track</a>, slice a selected sample or <a href="#long-files">sample part of a long recording</a>.</li>
+    <li><a href="#dj-midi-mapping">Map a DJ controller</a> with MIDI Learn and <a href="#dj-output-and-recording">route the decks</a> to a compatible USB interface.</li>
+    <li><a href="#vita-updates">Update over Wi-Fi</a> and export the matching USB plugin from the installed app.</li>
+  </ul>
+  <p class="manual-release-summary-note">Still using v0.8? Keep the <a href="/ds8-manual-v0.8.html">v0.8 manual</a> handy until you upgrade.</p>
+</section>
+
+<h2 id="upgrade">Upgrading from v0.8.x</h2>
+<ol>
+  <li><strong>Back up your files first.</strong> Close DS-8 and copy the entire <code>ux0:data/intermynd/psvita-ds8/</code> folder to a computer. Include any samples and DJ tracks stored elsewhere. Keep your old installer and the original projects and presets.</li>
+  <li>Copy the v0.9 VPK to your homebrew-enabled Vita. In VitaShell, select the VPK and press <code>CROSS</code> to install.</li>
+  <li>If you use USB audio or MIDI, <a href="#install-the-usb-kernel-plugin">replace the kernel plugin</a> with the copy from the same ZIP and reboot.</li>
+  <li>Open your song and use <strong>Projects → Save As</strong> to give the v0.9 copy a new name. Save edited presets under new names too. Older versions may reject newer saves or ignore some settings.</li>
+</ol>
+
+<h3 id="vita-updates">Wi-Fi Updates</h3>
+<p>For later updates, connect to Wi-Fi and open <strong>Settings → Updates → Build Channel</strong>. <code>STABLE</code> follows the itch.io release. <code>NIGHTLY</code> offers preview builds. Both share the same app and data. Switching channels checks for a build and asks before installing it.</p>
+<ol>
+  <li>Stop playback and save any deck recordings. Choose <code>CHECK FOR UPDATES</code>. Scroll long release notes with <code>L</code> and <code>R</code>. Cached notes remain available offline.</li>
+  <li>Choose <code>DOWNLOAD UPDATE</code>. After DS-8 verifies the signed update, choose <code>INSTALL UPDATE</code>. The installer checks battery and free space, saves a recovery project and restarts DS-8. Look for a name beginning with <code>UPD</code> in Projects if you need that copy.</li>
+  <li>Check <strong>Updates → USB Plugin</strong> after installation. If your loaded plugin differs, <a href="#install-the-usb-kernel-plugin">export and replace it</a>. Repeat this check when returning to Stable.</li>
+</ol>
+<p>Automatic checks run at most once a day while Settings is open and DS-8 is idle. You can turn off automatic checks and donation reminders independently. To return to Stable, back up your data and select <code>STABLE</code> or reinstall the Stable VPK with VitaShell.</p>
+
+<h2 id="core-ideas">Core Ideas</h2>
+<p>DS-8 has three pages. Each has a Transport bar at the top. Below it, Sequencer has Lanes and Sound, Playlist has Arranger and XY FX, and DJ Mode has Decks and DJFX.</p>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Control</th><th>Main use</th></tr></thead><tbody>
+  <tr><td><code>DPAD</code></td><td>Move focus, choose rows, or make coarse changes.</td></tr>
+  <tr><td>Left/right stick</td><td>Edit the focused value continuously.</td></tr>
+  <tr><td><code>CROSS</code></td><td>Tap to enter, confirm, toggle or launch. Hold and press <code>DPAD LEFT/RIGHT</code> for fine edits on numeric controls.</td></tr>
+  <tr><td><code>CIRCLE</code></td><td>Back, close, cancel, or open lane operations in the sequencer.</td></tr>
+  <tr><td><code>SQUARE</code></td><td>Open presets or mute/solo, paste a step in Automation or ARP, or clear a DJ cue.</td></tr>
+  <tr><td><code>TRIANGLE</code></td><td>Open automation, preview a sound or copy a step.</td></tr>
+  <tr><td><code>L</code> / <code>R</code></td><td>Move between pattern windows in Lanes, tabs in Sound or steps in Automation and ARP.</td></tr>
+  <tr><td><code>START</code></td><td>Play/stop in most places. In name-entry screens it saves the entered name.</td></tr>
+  <tr><td><code>SELECT</code></td><td>Open or close Settings. Hold with <code>L</code> or <code>R</code> to switch Audio Automation tabs or change the length in ARP Pattern.</td></tr>
+</tbody></table></div>
+<p>Footer hints at the bottom of the screen are the best guide for the current focus. If a button seems inactive, move focus and check the footer.</p>
+
+<h2 id="starting-and-moving-around">Starting and Moving Around</h2>
+<p>Hold <code>R</code> for half a second. Use left/right to choose <code>SEQUENCER</code>, <code>PLAYLIST</code> or <code>DJ MODE</code>, then up/down to choose a section. Release <code>R</code> to go there. The <code>TOOLBOX</code> row offers Settings, quick Save, Projects and Help.</p>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Gesture</th><th>Result</th></tr></thead><tbody>
+  <tr><td>Hold <code>R</code></td><td>Open full global navigation. Choose a page, section, or Toolbox destination and release <code>R</code>.</td></tr>
+  <tr><td><code>R</code> + <code>DPAD LEFT/RIGHT</code></td><td>Immediately change top-level page while keeping the same section row.</td></tr>
+  <tr><td><code>R</code> + <code>DPAD UP/DOWN</code></td><td>Immediately move one section up or down on the current page.</td></tr>
+  <tr><td>Tap <code>L</code> / <code>R</code></td><td>Change 16-step windows in Lanes, tabs in Sound or the edited step in Automation and ARP. The Playlist and DJ performance areas have no horizontal pages.</td></tr>
+  <tr><td>Hold <code>L+R</code> in Sequencer Lanes</td><td>Open Pattern Navigator. Choose a page and lane, then release either shoulder.</td></tr>
+  <tr><td>Short <code>SELECT</code></td><td>Open or close Settings.</td></tr>
+</tbody></table></div>
+<p>Press <code>CROSS</code> to enter a section and <code>CIRCLE</code> to back out. An open editor takes priority over global navigation. If the cursor stops at a page boundary, release the D-pad and press again.</p>
+
+<h2 id="transport">Transport</h2>
+<p>Transport contains play state, BPM, pattern navigation, the pattern menu, the <code>SEQ</code> / <code>PL</code> / <code>DJ</code> view switch, DJ quantization, and page-specific controls.</p>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Focus</th><th>Action</th></tr></thead><tbody>
+  <tr><td>Play/stop</td><td><code>START</code> toggles playback globally.</td></tr>
+  <tr><td>BPM</td><td><code>DPAD UP/DOWN</code> changes tempo. Stick left/right gives continuous adjustment in Settings.</td></tr>
+  <tr><td>Pattern selector</td><td><code>CROSS</code> opens the pattern menu.</td></tr>
+  <tr><td>Pattern menu</td><td><code>DPAD UP/DOWN</code> chooses a pattern, <code>APPEND EMPTY</code>, or <code>APPEND CLONE</code>. <code>CROSS</code> confirms. <code>CIRCLE</code> closes.</td></tr>
+  <tr><td><code>AUDIO</code> / <code>MIDI</code></td><td>Choose the bank to edit in Sequencer. The length picker applies to that bank.</td></tr>
+  <tr><td>Pattern length</td><td><code>CROSS</code> opens the <code>16 STEPS</code>, <code>32 STEPS</code>, and <code>64 STEPS</code> picker. Use <code>DPAD UP/DOWN</code>, then <code>CROSS</code> to confirm or <code>CIRCLE</code> to cancel.</td></tr>
+  <tr><td><code>SEQ</code> / <code>PL</code> / <code>DJ</code> switch</td><td><code>CROSS</code> opens the selected page. The sequencer can play alongside either DJ deck.</td></tr>
+  <tr><td>DJ quantize</td><td>Choose <code>Q:OFF</code>, <code>Q:BEAT</code>, or <code>Q:BAR</code> for synchronized deck launches, hot cues, loops, and sequencer start/stop.</td></tr>
+  <tr><td>Playlist ON/OFF</td><td>In Playlist view, <code>CROSS</code> toggles playlist playback following.</td></tr>
+  <tr><td>Playlist END action</td><td>In Playlist view, <code>CROSS</code> cycles end behavior.</td></tr>
+  <tr><td>Add a Playlist row</td><td>Move to the <code>+</code> in the empty row of the Arranger and press <code>CROSS</code> to choose the base pattern.</td></tr>
+</tbody></table></div>
+<p>Shortening a pattern changes its playback endpoint without automatically erasing hidden pages. If you lengthen it again, preserved steps return. Pattern Navigator provides separate <code>KEEP DATA</code> and <code>ERASE DATA</code> choices when shortening.</p>
+
+<h2 id="settings-and-projects">Settings and Projects</h2>
+<p>Press <code>SELECT</code> from a normal screen to open Settings. Use <code>DPAD UP/DOWN</code> to choose a row and <code>DPAD LEFT/RIGHT</code> to change rows that have values. Press <code>CIRCLE</code> to close.</p>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Row</th><th>Use</th></tr></thead><tbody>
+  <tr><td><code>BPM</code></td><td>Change tempo. Stick left/right also edits BPM.</td></tr>
+  <tr><td><code>GLOBAL THEME</code> / <code>PROJECT THEME</code></td><td>Choose the device-wide theme, or give the current project its own saved override.</td></tr>
+  <tr><td><code>LOAD/SAVE</code></td><td>Press <code>CROSS</code> to open Projects. Quick Save is also available in the global-navigation Toolbox.</td></tr>
+  <tr><td><code>TUTORIAL</code></td><td>Start the eight-step navigation and Step Automation tutorial in a protected practice project.</td></tr>
+  <tr><td><code>HELP</code></td><td>Open the in-app control reference.</td></tr>
+  <tr><td><code>USB</code></td><td><a href="#usb-audio-and-midi">Activate a USB mode</a> or return to file transfer.</td></tr>
+  <tr><td><code>DJ MIDI MAPPING</code></td><td><a href="#dj-midi-mapping">Load a controller profile or learn controls</a>.</td></tr>
+  <tr><td><code>UPDATES</code></td><td><a href="#vita-updates">Check for updates</a>, export a USB plugin and manage reminders.</td></tr>
+  <tr><td><code>ABOUT DS-8</code></td><td>Read release notes and credits or open the itch.io support link.</td></tr>
+</tbody></table></div>
+<p>On first launch, DS-8 offers an eight-step navigation and automation tutorial. Restart it from Settings. It uses a practice project and prompts you to save any changes to your open song first.</p>
+<p>Use Projects to manage <code>.ds8p</code> songs.</p>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>View</th><th>Controls</th></tr></thead><tbody>
+  <tr><td>Actions</td><td><code>DPAD UP/DOWN</code> selects <code>NEW</code>, <code>SAVE</code>, <code>SAVE AS</code>, <code>LOAD</code>, or <code>DELETE</code>. <code>CROSS</code> opens or runs it. <code>CIRCLE</code> closes.</td></tr>
+  <tr><td>List</td><td><code>DPAD UP/DOWN</code> selects a project. <code>CROSS</code> loads or prepares delete. <code>CIRCLE</code> returns to actions.</td></tr>
+  <tr><td>Confirm</td><td><code>CROSS</code> confirms. <code>CIRCLE</code> cancels. If you have unsaved changes, use the D-pad to choose whether to save them before loading.</td></tr>
+  <tr><td>Name entry</td><td><code>DPAD LEFT/RIGHT</code> moves the cursor, <code>DPAD UP/DOWN</code> cycles characters, hold <code>SQUARE</code> for the keyboard popup, <code>TRIANGLE</code> deletes, <code>START</code> saves, <code>CIRCLE</code> backs out.</td></tr>
+</tbody></table></div>
+<p>The name keyboard is also used by preset saving.</p>
+
+<h2 id="usb-audio-and-midi">USB Audio and MIDI</h2>
+<p>USB audio and MIDI require the matching <code>psvita_usb_audio_midi.skprx</code> kernel plugin. Installing the app leaves the active plugin and system configuration unchanged.</p>
+<div class="manual-callout">
+  <h3>Before You Install</h3>
+  <ul>
+    <li>Back up <code>ur0:tai/config.txt</code> before changing it.</li>
+    <li>Disable <code>VITAUVC00</code>, <code>VITASTICK</code>, or any other plugin that takes over the Vita USB device connection.</li>
+    <li>Turn off VitaShell USB mode before using DS-8 USB features.</li>
+    <li>Incorrect taiHEN configuration or a plugin conflict can prevent normal startup. Hold <code>L</code> while booting to bypass plugins if you need to recover.</li>
+  </ul>
+</div>
+
+<h3 id="install-the-usb-kernel-plugin">Install the USB Kernel Plugin</h3>
+<p><strong>Get the matching file.</strong> Use the plugin in the same ZIP as your VPK. To get a copy from the installed app, open <strong>Settings → Updates → USB Plugin</strong> and confirm <code>EXPORT PLUGIN</code>. This works offline. Note the folder shown under <code>ux0:data/ds8-update/</code>.</p>
+<p><strong>Replacing a plugin?</strong> Back up the old file. Find its path under <code>*KERNEL</code> in <code>ur0:tai/config.txt</code>. Use VitaShell to replace the file at that path, keep just one entry and reboot. Skip the first installation steps below.</p>
+<p><strong>For a first installation</strong>, follow these steps in VitaShell.</p>
+<ol>
+  <li>Copy the extracted <code>psvita_usb_audio_midi.skprx</code> to <code>ur0:tai/</code>.</li>
+  <li>Open <code>ur0:tai/config.txt</code> and find the existing <code>*KERNEL</code> section.</li>
+  <li>Add <code>ur0:tai/psvita_usb_audio_midi.skprx</code> on its own line beneath <code>*KERNEL</code>. Do not create a second <code>*KERNEL</code> section.</li>
+  <li>Save the configuration and reboot the Vita.</li>
+</ol>
+
+<h3 id="usb-modes">Choose a USB Mode</h3>
+<p>End VitaShell USB mode, press <code>SELECT</code> in DS-8 and open <strong>USB → Activate USB</strong>. Choose a mode and confirm <code>ACTIVATE</code>. Set the port in the MIDI track's <code>CHANNEL</code> tab to match.</p>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Connection</th><th>Mode and MIDI port</th></tr></thead><tbody>
+  <tr><td>Computer</td><td>Choose <code>CONNECT TO COMPUTER</code> and <code>VITA USB DEVICE</code>. Set <code>AUDIO TO COMPUTER</code>, <code>COMPUTER INPUT MONITOR</code> and <code>USB MIDI SYNC</code> as needed.</td></tr>
+  <tr><td>Direct connection to an interface, instrument or controller</td><td>Choose <code>CONNECT USB INTERFACE</code> and <code>VITA USB HOST</code>. Check <code>INTERFACE STATUS</code> for audio and <code>DJ MIDI MAPPING</code> for controller input. MIDI may work while audio is still waiting.</td></tr>
+</tbody></table></div>
+<p>Choose <code>DEACTIVATE USB</code> or close DS-8 to return to file transfer.</p>
+
+<h3 id="usb-audio-channels">USB Audio Channels</h3>
+<p>In computer mode the Vita provides these connections.</p>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Direction</th><th>Format</th><th>Use</th></tr></thead><tbody>
+  <tr><td>Vita to host</td><td>10 channels at 48 kHz, 16-bit</td><td>Master L/R followed by Tracks 1-8 as discrete pre-FX channels for multitrack recording.</td></tr>
+  <tr><td>Host to Vita</td><td>Stereo at 48 kHz, 16-bit</td><td>USB audio input for the sampler recording, trimming, slicing, and assignment workflow.</td></tr>
+  <tr><td>USB MIDI</td><td>Notes, controls and sync</td><td>Send notes, CCs, bank and program changes from <a href="#midi-tracks">MIDI tracks</a>. Use MIDI clock and transport to synchronize playback.</td></tr>
+</tbody></table></div>
+
+<h3 id="usb-host-mode">USB Host Mode for DJ Output</h3>
+<p>Host mode supports compatible UAC1 and UAC2 playback devices. The available sample rates, formats and output pairs depend on the interface. Check <code>INTERFACE STATUS</code> and <a href="#dj-output-and-recording">DJ Routing</a> before a set. A PSTV can use its USB host port.</p>
+<div class="manual-callout manual-warning" aria-labelledby="usb-host-power-warning">
+  <h3 id="usb-host-power-warning">Powering USB hardware</h3>
+  <p>On a handheld Vita use an OTG cable or adapter for your model and power the connected hardware externally. Use its own supply or connect a powered USB hub between the adapter and the device.</p>
+</div>
+<p>If the kernel plugin is missing or incompatible, DS-8 continues to run but USB audio and USB MIDI are unavailable.</p>
+
+<h3 id="remove-or-recover-the-plugin">Remove or Recover the Plugin</h3>
+<ol>
+  <li>Remove the <code>ur0:tai/psvita_usb_audio_midi.skprx</code> line from <code>ur0:tai/config.txt</code>.</li>
+  <li>Reboot the Vita, then delete the plugin file if you no longer need it.</li>
+  <li>If a conflict prevents normal startup, hold <code>L</code> during boot, remove the line, and reboot again.</li>
+</ol>
+
+<h2 id="performance-and-credits">Performance and Credits</h2>
+
+<h3 id="ableton-link">Ableton Link</h3>
+<p>Use Ableton Link on a shared Wi-Fi network to synchronize tempo and beat phase. Enable Link Start/Stop Sync to share transport as well. The decks and sequencer use the same performance clock. With MIDI clock selected, turn off <code>MIDI START / STOP</code> to follow tempo without following play and stop commands.</p>
+<p>Dense projects can demand more from the PS Vita, especially when <code>VOCODER</code> uses 48 analysis bands. If audio glitches or drops out, lower the band count or simplify the project first.</p>
+<p>Some users choose to run the Vita CPU at 500 MHz for additional headroom. This is optional and at your own risk. It can increase heat and battery use. Follow the official instructions for either <a href="https://github.com/Electry/PSVshell#how-to-use" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#6f26de] underline decoration-[#6f26de] underline-offset-2 hover:text-black">PSVshell</a> or <a href="https://github.com/GrapheneCt/PSVshellPlus#installation" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#6f26de] underline decoration-[#6f26de] underline-offset-2 hover:text-black">PSVshellPlus</a>. Their profile formats are not interchangeable.</p>
+<p><code>CHORD</code> uses wavetables from <a href="https://www.adventurekid.se/akrt/waveforms/adventure-kid-waveforms/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#6f26de] underline decoration-[#6f26de] underline-offset-2 hover:text-black">Adventure Kid Waveforms</a>, released under CC0 1.0. <code>ISOCORE</code> is inspired by <a href="https://isocore.bandcamp.com/music" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#6f26de] underline decoration-[#6f26de] underline-offset-2 hover:text-black">Isocore</a>.</p>
+<p>PCM POLY uses sounds from GeneralUser GS by S. Christian Collins, selected CC0 sounds and a CC BY 3.0 TR-909 kit. See the bundled notices for the full credits.</p>
+
+<h2 id="sequencer">Sequencer</h2>
+<p>Rows are tracks and columns are steps. <code>AUDIO</code> has eight instrument tracks and an FX lane. <code>MIDI</code> adds eight tracks for external gear. The banks launch patterns together and follow the same Playlist row, but each keeps its own notes, length, cursor and playhead.</p>
+<p>For example, a 16-step MIDI pattern plays twice during a 32-step Audio pattern. A longer MIDI pattern cuts off when the next linked pattern launches.</p>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Control</th><th>Action</th></tr></thead><tbody>
+  <tr><td><code>DPAD</code></td><td>Move selected track/step. Left/right can cross page boundaries.</td></tr>
+  <tr><td><code>CROSS</code> release</td><td>Toggle the selected step.</td></tr>
+  <tr><td><code>TRIANGLE</code></td><td>Open <a href="#step-automation">Step Automation</a> on Audio or <a href="#midi-automation">MIDI Automation</a> on MIDI.</td></tr>
+  <tr><td><code>SQUARE</code></td><td>Open the Track Action popup.</td></tr>
+  <tr><td><code>CIRCLE</code></td><td>Open Lane Actions when available.</td></tr>
+  <tr><td><code>L</code> / <code>R</code></td><td>Move to the previous or next 16-step window.</td></tr>
+  <tr><td>Hold <code>L</code> + <code>DPAD LEFT/RIGHT</code></td><td>Select Audio with left or MIDI with right. Releasing <code>L</code> keeps the current window.</td></tr>
+  <tr><td>Hold <code>L</code> + <code>R</code></td><td>Open Pattern Navigator. Use <code>DPAD LEFT/RIGHT</code> to focus a page and <code>DPAD UP/DOWN</code> to focus a lane, then release either shoulder to open it.</td></tr>
+</tbody></table></div>
+
+<h3 id="pattern-navigator">Pattern Navigator</h3>
+<p>Pattern Navigator shows all four 16-step pages and every lane as one continuous strip. The selected lane stays highlighted across the full pattern, while pages beyond the current length are dimmed.</p>
+<ul>
+  <li>Focus a disabled page and release <code>L</code> or <code>R</code> to extend to 32 or 64 steps.</li>
+  <li>When the disabled region is genuinely empty, press <code>SQUARE</code> to choose <code>EXTEND: EMPTY</code> or <code>EXTEND: CLONE</code>. Clone repeats page 1 into page 2, then pages 1-2 into pages 3-4.</li>
+  <li>To shorten a pattern, focus page 1 for 16 steps or page 2 for 32 steps and press <code>TRIANGLE</code>. Choose <code>KEEP DATA</code> to preserve hidden pages or <code>ERASE DATA</code> to clear them. The confirmation starts on <code>CANCEL</code>.</li>
+</ul>
+
+<h3 id="track-action-popup">Track Action Popup</h3>
+<p>Press <code>SQUARE</code> on an editable track in the sequencer to manage mute and solo states. The popup opens on the current active state when possible.</p>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Action</th><th>Meaning</th></tr></thead><tbody>
+  <tr><td><code>MUTE</code></td><td>Toggle mute immediately.</td></tr>
+  <tr><td><code>SOLO</code> / <code>SOLO +</code></td><td>Solo the selected track immediately.</td></tr>
+  <tr><td><code>UNMUTE ALL</code></td><td>Clear all mutes.</td></tr>
+  <tr><td><code>UNSOLO ALL</code></td><td>Clear all solos.</td></tr>
+  <tr><td><code>MUTE Q</code> / <code>SOLO Q</code></td><td>On Audio tracks, queue a mute or solo toggle for the next bar.</td></tr>
+</tbody></table></div>
+<p>Use <code>DPAD</code> to pick an action, release <code>SQUARE</code> to set it, or press <code>CIRCLE</code> to cancel. <code>START</code> still toggles playback.</p>
+
+<h3 id="lane-actions">Lane Actions</h3>
+<p>Press <code>CIRCLE</code> on a valid sequencer lane to open lane operations.</p>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Verb</th><th>Targets</th></tr></thead><tbody>
+  <tr><td><code>CLEAR</code></td><td><code>SETTINGS</code>, <code>STEPS</code>, <code>AUTOMATION</code>, or the complete <code>PATTERN</code>.</td></tr>
+  <tr><td><code>MOVE</code></td><td>A selected <code>STEP RANGE</code>.</td></tr>
+  <tr><td><code>PASTE</code></td><td><code>SETTINGS</code>, <code>AT CURSOR</code>, <code>FROM START</code>, <code>FILL TO END</code>, or complete <code>TRACK</code>.</td></tr>
+  <tr><td><code>COPY</code></td><td><code>SETTINGS</code>, <code>STEP RANGE</code>, <code>ALL STEPS</code>, or complete <code>TRACK</code>.</td></tr>
+</tbody></table></div>
+<p>Use the D-pad to choose an action and <code>L</code> / <code>R</code> to set the step range. Release <code>CIRCLE</code> to apply or press <code>SQUARE</code> to cancel. The bottom row has Undo, Cancel and Redo.</p>
+<ul>
+  <li><code>COPY ALL STEPS</code> copies the selected bank's active length. <code>COPY TRACK</code> includes all 64 steps, even hidden pages.</li>
+  <li>On Audio, <code>PASTE TRACK</code> replaces the sound and steps together. Confirm replacement if the destination is occupied. Use <code>PASTE SETTINGS</code> for the sound alone.</li>
+  <li>On MIDI, <code>PASTE TRACK</code> preserves the destination device settings. Settings-only copy and paste are unavailable.</li>
+  <li><code>CLEAR STEPS</code> affects the selected bank. <strong>Clear Pattern erases both linked banks</strong> after confirmation. Use Undo to restore the pair.</li>
+</ul>
+
+<h2 id="midi-tracks">MIDI Tracks</h2>
+
+<h3 id="external-instrument">Sequence an external instrument</h3>
+<ol>
+  <li><a href="#usb-modes">Activate USB</a> for a computer or a directly connected instrument. In Sequencer Lanes hold <code>L</code> and press right. Choose a MIDI track, then hold <code>R</code> and press down to open Sound.</li>
+  <li>If you want a <a href="#midi-presets">device preset</a>, load it before adding notes. Loading one clears the selected MIDI track across all patterns.</li>
+  <li>On <code>CHANNEL</code>, choose <code>VITA USB DEVICE</code> for a computer or <code>VITA USB HOST</code> for a direct connection. Set the channel to the instrument's receive channel. If <code>PORT</code> reads <code>UNAVAILABLE</code>, check the cable and USB mode.</li>
+  <li>Choose <code>MONO</code> for single notes, <code>POLY</code> for chords or <code>DRUMS</code> for a 32-slot drum map. Set the default note, velocity and gate. On <code>SCALE / ROOT</code> the left stick sets the scale and the right stick sets the root. On <code>DRUM MAP</code> the left stick chooses a slot and the right stick sets its note.</li>
+  <li>Hold <code>R</code> and press up to return to Lanes. Tap <code>CROSS</code> to place a trigger, then <code>START</code> to listen. Mono and Poly use the track defaults until you override them on a step.</li>
+</ol>
+
+<h3 id="midi-presets">MIDI device presets</h3>
+<p>Press <code>SQUARE</code> on a MIDI Sound tab header. Browse by <code>LAYOUT</code>, <code>LIBRARY</code> and <code>PRESET</code>. Factory profiles include Roland TR-08, Roland SH-01A and TORAIZ AS-1. Save your own copies in <code>USER</code>. <code>TRIANGLE</code> previews a short note through the current port without changing the track.</p>
+<p>The preset includes channel, layout, musical defaults, drum map, CC assignments, bank and program options, and MIDI FX. It keeps your current output port and pattern lengths. If you confirm <code>LOAD &amp; CLEAR TRACK?</code> by mistake, Undo restores the lane and its settings together.</p>
+
+<h3 id="midi-automation">MIDI Automation</h3>
+<p>Press <code>TRIANGLE</code> on a MIDI step. Tap <code>L</code> / <code>R</code> to move between steps. Press up from the first row of cards to reach the tab header and use left/right to choose <code>NOTE</code>, <code>MIDI CC</code>, <code>MIDI FX</code>, <code>STEP FX</code> or <code>GENERATE</code>. Press up again to focus the lane. Press down to return through the header. <code>TRIANGLE</code> copies the step and <code>SQUARE</code> pastes it.</p>
+<p>On <code>NOTE</code>, use <code>TRIGGER</code> for the note or chord picker. On the step lane <code>CROSS</code> toggles a melodic trigger or opens the drum stack.</p>
+<p><strong>Stack drum hits.</strong> Choose a pad with the D-pad and tap <code>CROSS</code> to toggle it. <code>L</code> / <code>R</code> switch between slots 1–16 and 17–32. Use a stick to set hit velocity. Press <code>TRIANGLE</code> to accept the stack as one edit or <code>CIRCLE</code> to restore the old step. Step velocity scales all the hits. Gate, probability, condition, tie and ratchets apply to the whole stack.</p>
+
+<h3 id="midi-cc">CC, bank and program changes</h3>
+<p>A lock sends a value when playback reaches that step. Loading a preset or project and editing the track defaults do not send setup messages.</p>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Goal</th><th>How to set it up</th></tr></thead><tbody>
+  <tr><td>Assign a controller</td><td>In Sound → MIDI CC, press <code>SQUARE</code> on one of the 12 cards. Choose a CC number, then set its value. <code>L</code> / <code>R</code> change picker pages. <code>TRIANGLE</code> removes the assignment. Numbers already assigned are dimmed.</td></tr>
+  <tr><td>Lock a CC value</td><td>On the target step press <code>TRIANGLE</code>, select <code>MIDI CC</code> and tap <code>CROSS</code> on the assigned card. Tap again to remove the lock.</td></tr>
+  <tr><td>Change patches</td><td>In Sound → Channel, press <code>SQUARE</code> on a supported <code>BANK MSB</code>, <code>BANK LSB</code> or <code>PROGRAM</code> card. Confirm a value with <code>CROSS</code> or choose <code>OFF</code> with <code>TRIANGLE</code>. In MIDI Automation → Note, tap <code>CROSS</code> on each field you want to send. You can send a patch change on a step without a note.</td></tr>
+</tbody></table></div>
+
+<h2 id="midi-fx">MIDI FX and ARP</h2>
+<p>Open <code>MIDI FX</code> in Sound on a MIDI track or a supported melodic Audio track. On a slot header, move a stick horizontally to choose <code>ARP</code>, <code>RANDOM</code> or <code>EMPTY</code>. The three slots run in order. Hold <code>SQUARE</code> and press left or right on a header to move a slot. Each rack can contain one arpeggiator.</p>
+<ul>
+  <li><strong>ARP</strong> repeats notes at the selected <code>RATE</code>. Set <code>MODE</code> to Order, Up, Down, Cycle or Random. <code>RANGE</code> controls the octave span and <code>GATE</code> sets note duration.</li>
+  <li><strong>Random</strong> varies velocity on external MIDI tracks. On Audio, choose a target such as Level or Pan. Set <code>MIN</code> and <code>MAX</code> for the value range and <code>CHANCE</code> for how often a change occurs.</li>
+</ul>
+
+<h3 id="arp-pattern">Edit the ARP Pattern</h3>
+<p>Press <code>CROSS</code> on the arpeggiator's <code>PATTERN</code> card. Adjust <code>OFFSET</code>, <code>TIE</code> and <code>MULT</code> to change pitch, connect notes or stretch the step to 1–4 times the base duration. On Audio tracks the three <code>AUTO</code> cards can also control synth or mixer parameters.</p>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Control</th><th>Action</th></tr></thead><tbody>
+  <tr><td><code>L</code> / <code>R</code></td><td>Select the previous or next ARP step, even while editing a card.</td></tr>
+  <tr><td>Hold <code>SELECT</code> and press <code>L</code> / <code>R</code> or <code>DPAD LEFT/RIGHT</code></td><td>Set the ARP length from 1 to 16 steps. The main pattern keeps its length.</td></tr>
+  <tr><td>Up from the first card row</td><td>Focus the step strip. Press <code>CROSS</code> to toggle a step and down to return to the cards.</td></tr>
+  <tr><td>Stick left/right</td><td>Change a value. Hold <code>CROSS</code> with left/right for fine adjustments.</td></tr>
+  <tr><td><code>TRIANGLE</code> / <code>SQUARE</code></td><td>Copy or paste an ARP step.</td></tr>
+</tbody></table></div>
+<p>To change the rack for one sequencer step, open that step's <code>MIDI FX</code> tab and lock the effect's enable state, ARP settings or Random range and chance.</p>
+<p>On external MIDI, ARP keeps playing the last note, chord or drum stack through empty steps. It follows the selected scale or the enabled drum-map notes. To end the run, lock <code>ENABLE</code> to <code>OFF</code> on the stopping step. A step containing only automation can change the effect while keeping the previous notes.</p>
+
+<h2 id="step-automation">Step Automation</h2>
+<p>Press <code>TRIANGLE</code> on an Audio step. You can keep playback running while you edit. External tracks use <a href="#midi-automation">MIDI Automation</a>.</p>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Control</th><th>Action</th></tr></thead><tbody>
+  <tr><td><code>CIRCLE</code></td><td>Close the modal.</td></tr>
+  <tr><td><code>START</code></td><td>Play/stop.</td></tr>
+  <tr><td><code>L</code> / <code>R</code></td><td>Select the previous or next step from any part of the editor. Each tap moves once, wrapping at the ends of the active pattern.</td></tr>
+  <tr><td>Hold <code>SELECT</code> and press <code>L</code> / <code>R</code> or <code>DPAD LEFT/RIGHT</code></td><td>Change parameter tabs while staying on the same step.</td></tr>
+  <tr><td><code>DPAD</code></td><td>Move up/down between the step lane, tabs and cards. Move left/right within the focused row.</td></tr>
+  <tr><td>Stick left/right</td><td>Edit the focused value.</td></tr>
+  <tr><td>Hold <code>CROSS</code> + <code>DPAD LEFT/RIGHT</code></td><td>Adjust a numeric value one increment at a time. Releasing after a fine edit skips the tap action.</td></tr>
+  <tr><td><code>TRIANGLE</code> / <code>SQUARE</code></td><td>Copy or paste the current step from any focus area, including Generate.</td></tr>
+  <tr><td><code>CROSS</code> on a page tab</td><td>Toggle <code>All Params</code> / <code>Only Autos</code> where supported.</td></tr>
+  <tr><td><code>CROSS</code> on the step lane</td><td>Toggle the trigger on or off.</td></tr>
+</tbody></table></div>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Page</th><th>Use</th></tr></thead><tbody>
+  <tr><td><code>MIXER</code></td><td>Set level and other mixer controls.</td></tr>
+  <tr><td><code>SYNTH</code></td><td>Edit synth or sampler values and <a href="#snapshot-locks">lock a snapshot</a>.</td></tr>
+  <tr><td><code>FX</code></td><td>Per-step insert FX values.</td></tr>
+  <tr><td><code>MIDI FX</code></td><td>On supported tracks, lock ARP and Random settings.</td></tr>
+  <tr><td><code>STEP FX</code></td><td>Probability, ratchets, timing nudge, tempo-synced pitch ramps, repeats, and conditional triggering.</td></tr>
+  <tr><td><code>GENERATE</code></td><td>Build a <a href="#phrase-mode">Phrase</a> on a compatible synth or apply a block of steps.</td></tr>
+</tbody></table></div>
+<ul>
+  <li><code>LEVEL</code> and <code>VELOCITY</code> are absolute per-step values.</li>
+  <li>Most other synth and FX automation is relative to the track's global Voice value.</li>
+  <li>Returning a relative automation value to zero removes that automation for the step.</li>
+  <li><code>Only Autos</code> filters the current page to values that already have automation.</li>
+  <li><code>NUDGE</code> shifts a step and its full ratchet group by clock ticks.</li>
+  <li><code>PROBABILITY</code> sets a step's playback chance from 0% to 100% in 5% increments. One decision gates the complete ratchet group after the pattern-pass condition is checked.</li>
+  <li><code>RAMP PITCH</code> glides to a <code>-12..+12</code> semitone target. <code>RAMP LEN</code> sets a tempo-synced <code>1/16</code>, <code>1/8</code>, <code>1/4</code>, or <code>1/2</code> duration. Automation-only steps can retarget an already-playing voice without triggering a new note.</li>
+  <li>Block tools start at the selected step. Applying a Phrase writes the lane across the entire active pattern.</li>
+</ul>
+
+<h3 id="snapshot-locks">Snapshot locks</h3>
+<ol>
+  <li>Start with a repeating synth pattern. In Sound, press <code>SQUARE</code> on the top row to open Presets. Choose <code>SNAPSHOTS</code> and press <code>SQUARE</code> to store a sound. Change the filter or envelope and store a second sound in another slot.</li>
+  <li>Back in Lanes, press <code>TRIANGLE</code> on step 1. On <code>SYNTH</code>, move the stick on <code>SNAPSHOT</code> to select the first slot. Only occupied slots for the current engine are available.</li>
+  <li>Set <code>MORPH</code> to <code>INSTANT</code>. Move to step 9 with <code>R</code>, choose the second snapshot and set <code>MORPH</code> to <code>1/4</code>. Press <code>START</code> to hear the sound change over one beat and the first return immediately on the next loop.</li>
+</ol>
+<p>Step morph times are <code>INSTANT</code>, <code>1/16</code>, <code>1/8</code>, <code>1/4</code> and <code>1/1</code>. Set <code>SNAPSHOT</code> to <code>NONE</code> to remove the lock. A snapshot can change the sound on a step without a note. It also cancels a queued scene or an active scene transition.</p>
+
+<h2 id="phrase-mode">Phrase Mode</h2>
+<p>Use Phrase mode to try a rhythm, bass line or melody while keeping the original steps. It works on <code>ANALOG</code>, <code>SH01</code>, <code>MONO</code> and <code>ISOCORE</code> synth tracks.</p>
+<ol>
+  <li>Press <code>TRIANGLE</code> on a step and switch to <code>GENERATE</code>. Choose <code>RHYTHM</code>, <code>BASS</code>, <code>MELODY</code> or <code>CURRENT LANE</code>. Press <code>CROSS</code> on a preset to start. For a bass line, try <strong>Bass → Root/Fifth</strong>.</li>
+  <li>Press <code>START</code> to listen. A <code>PHR</code> label and outlined notes show the generated part. Use <code>PHRASE GENERATOR</code> to browse other starting points. <code>CIRCLE</code> backs out of the chooser without changing your settings.</li>
+  <li>Choose a card with the D-pad and move either stick horizontally. Hold <code>CROSS</code> and press left or right for precise changes. Toggle <code>PHRASE ON/OFF</code> to compare with the original steps. You can continue editing while the phrase is off.</li>
+</ol>
+<p><code>CURRENT LANE</code> captures notes, rests, velocity and gate across all pages. Its first variation reproduces the original. The lane must contain notes spanning at most four octaves.</p>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Control</th><th>What changes</th></tr></thead><tbody>
+  <tr><td><code>LENGTH</code> and <code>DENSITY</code></td><td>Set one to four pages, up to the current pattern length. Shorter phrases repeat. Raise density to add notes while keeping the pitches of the notes that remain.</td></tr>
+  <tr><td><code>VARIATION</code></td><td>Choose a seed from 1 to 64. Each seed repeats exactly with the same settings, including after saving and reloading.</td></tr>
+  <tr><td><code>ROTATION</code></td><td>Shift the whole phrase by 0–63 steps without changing pitches or gate lengths.</td></tr>
+  <tr><td><code>ROOT</code>, <code>SCALE</code> and <code>CONTOUR</code></td><td>Choose the key and shape of the line. Try Rise or Fall for a slope, or Electro Arp and Call/Reply for repeating figures.</td></tr>
+  <tr><td><code>BASE OCTAVE</code> and <code>RANGE</code></td><td>Move the starting octave by −2 to +2 and set a span of one to four octaves.</td></tr>
+  <tr><td><code>GATE</code> and <code>VELOCITY</code></td><td>Set note length and dynamics. Choose Static, a Dynamic preset or Original to retain a captured lane’s velocities.</td></tr>
+</tbody></table></div>
+<p><strong>Build a custom scale.</strong> Open <code>USER SCALE</code> to copy the current scale into the keyboard. Toggle pitch classes with <code>CROSS</code> and press <code>CIRCLE</code> to return. An empty keyboard is silent. Reopening User keeps your selection. Switching to a preset and back replaces it with the preset's notes.</p>
+
+<h3 id="apply-phrase">Keep the Phrase or edit individual steps</h3>
+<p>Save the project to keep the editable Phrase and its on/off state. Sound automation and MIDI FX still apply during Phrase playback. Each pattern has its own Phrase, but the track's choice of Phrase or Steps applies across patterns.</p>
+<p><strong>Apply writes the Phrase even when it is off.</strong> <code>APPLY</code> replaces the current pattern's lane with the generated steps and switches that track to Steps across the pattern bank. It keeps the Phrase, sound automation and separate MIDI FX. Undo restores the previous notes and source together.</p>
+<p><code>ADVANCED</code> opens block tools such as rotate, merge and replace. Applying a block to an active Phrase writes the Phrase to steps first. Other track types open the block tools directly.</p>
+
+<h2 id="voice-editing">Voice Editing</h2>
+<p>In Sound, choose <code>TYPE</code>, <code>ENG</code> and <code>FX</code> from the top row. Use <code>L</code> / <code>R</code> to cycle the available Engine, Insert FX, MIDI FX and Mixer tabs. The FX lane has send and master effect pages.</p>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Control</th><th>Action</th></tr></thead><tbody>
+  <tr><td><code>DPAD LEFT/RIGHT</code></td><td>Move between top controls.</td></tr>
+  <tr><td><code>CROSS</code></td><td>Enter edit mode for protected top controls, or enter the focused area.</td></tr>
+  <tr><td>In edit mode, <code>DPAD UP/DOWN</code></td><td>Preview/change the pending value.</td></tr>
+  <tr><td>In edit mode, <code>CROSS</code></td><td>Confirm.</td></tr>
+  <tr><td>In edit mode, <code>CIRCLE</code></td><td>Cancel.</td></tr>
+  <tr><td><code>SQUARE</code></td><td>Open Presets from top controls on normal synth/sampler tracks.</td></tr>
+  <tr><td><code>CIRCLE</code></td><td>Back toward the Voice section root.</td></tr>
+</tbody></table></div>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Parameter control</th><th>Action</th></tr></thead><tbody>
+  <tr><td><code>DPAD</code></td><td>Move between parameter cards.</td></tr>
+  <tr><td>Stick left/right</td><td>Edit the focused value.</td></tr>
+  <tr><td>Hold <code>CROSS</code> + <code>DPAD LEFT/RIGHT</code></td><td>Fine-tune a numeric parameter. Tap <code>CROSS</code> to open a choice and press <code>CIRCLE</code> to cancel.</td></tr>
+  <tr><td><code>TRIANGLE</code></td><td>Open real-time automation for an eligible synth, mixer or FX parameter.</td></tr>
+  <tr><td><code>CROSS</code> on <code>REC</code></td><td>Open sampler recording/editing.</td></tr>
+  <tr><td><code>CROSS</code> on <code>LENGTH</code></td><td>Change pattern page count.</td></tr>
+</tbody></table></div>
+<p>Some top controls require <code>CROSS</code> before changing so accidental D-pad movement does not rewrite the track type or engine.</p>
+
+<h3 id="pcm-poly">PCM POLY</h3>
+<p>Choose <code>SP</code> and <code>PCM POLY</code> for the polyphonic SoundFont engine. <code>CATEGORY</code> selects an instrument family and <code>SOUND</code> selects one of eight named sounds in that family, including GM-style drum kits and a TR-909 kit. <code>CHORD</code>, <code>VOICING</code>, and <code>ADD NOTE</code> reuse DS-8's shared chord system. The Mixer provides level, pan, envelope, resonant filter, LFO, and sends. Sound choice, notes, chords, filter, envelope, and modulation can all be automated per step.</p>
+
+<h3 id="presets">Presets</h3>
+<p>Press <code>SQUARE</code> from the top row of Sound to open Presets.</p>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>View</th><th>Controls</th></tr></thead><tbody>
+  <tr><td>Actions</td><td><code>DPAD UP/DOWN</code> chooses save/load/delete actions. <code>CROSS</code> opens. <code>CIRCLE</code> closes.</td></tr>
+  <tr><td>List</td><td><code>DPAD UP/DOWN</code> chooses a preset. <code>TRIANGLE</code> previews. <code>CROSS</code> loads or deletes. <code>CIRCLE</code> backs out.</td></tr>
+  <tr><td>Confirm</td><td><code>CROSS</code> confirms. <code>CIRCLE</code> cancels.</td></tr>
+  <tr><td>Name entry</td><td>Same name-entry controls as Projects.</td></tr>
+</tbody></table></div>
+<p>Loading an Audio preset replaces the selected track's sound profile. Sampler presets include their sample audio. The sampler engine lists keep <code>ONESHOT</code>, <code>BEATSLICER</code>, <code>LOOPER</code>, <code>MELODIC</code>, and <code>GRANULAR</code> separate.</p>
+
+<h3 id="track-snapshots">Track Snapshots</h3>
+<p>Choose <code>SNAPSHOTS</code> from Presets to store and recall eight sound states for the selected track. <code>SQUARE</code> stores the editable Voice, Mixer, swing, and insert-FX values in the focused slot. <code>CROSS</code> recalls the snapshot using the selected morph duration. Tapping a pad selects and recalls it directly. Overwriting an occupied slot requires confirmation and starts on <code>CANCEL</code>.</p>
+<p>Use <a href="#snapshot-locks">snapshot locks</a> to automate these recalls from the sequencer.</p>
+
+<h3 id="scene-morphing">Scene Morphing</h3>
+<p>Choose <code>SCENE MORPHING</code> from Presets to open eight performance pads. Each scene refers to one existing snapshot for every participating track, so store the required track snapshots first.</p>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Control</th><th>Action</th></tr></thead><tbody>
+  <tr><td><code>DPAD</code></td><td>Select one of eight scene pads.</td></tr>
+  <tr><td><code>CROSS</code></td><td>Launch the selected scene using its transition and launch settings.</td></tr>
+  <tr><td><code>SQUARE</code></td><td>Store a scene from the most recently stored or recalled snapshot on each track.</td></tr>
+  <tr><td><code>TRIANGLE</code></td><td>Edit track participation, snapshot references, duration, curve, launch quantization, discrete-switch point, and optional mute/solo capture.</td></tr>
+  <tr><td>Right stick left/right</td><td>Scrub the active morph manually. Releasing resumes the synchronized transition from the current amount.</td></tr>
+  <tr><td><code>START</code></td><td>Start or stop transport without leaving Scene Morphing.</td></tr>
+  <tr><td><code>CIRCLE</code></td><td>Leave the scene editor or close Scene Morphing.</td></tr>
+</tbody></table></div>
+<p>Durations range from <code>INSTANT</code> to <code>16 BARS</code>. Curves are <code>LINEAR</code>, <code>SMOOTH</code>, or <code>STEPPED</code>. Launches can be immediate or quantized to the next beat, bar, or pattern end. Discrete controls and captured mute/solo state can switch at the start, midpoint, or end.</p>
+
+<h3 id="syn-note-picker">SYN Note Picker</h3>
+<p>On compatible SYN controls, hold <code>CROSS</code> to open the <code>SYN NOTE</code> picker. Use <code>DPAD</code> to choose a note, <code>L</code> / <code>R</code> to change octave, <code>CROSS</code> release to set, and <code>CIRCLE</code> to cancel. Tapping a note selects and previews it without placing a trigger. On <code>CHORD</code>, committing also locks the selected chord shape on that step.</p>
+
+<h3 id="synth-engines">SYN Engines</h3>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Engine</th><th>Character and controls</th></tr></thead><tbody>
+  <tr><td><code>ANALOG</code></td><td>The original flexible synth voice with wavetable and oscillator shaping.</td></tr>
+  <tr><td><code>SH01</code></td><td>SH-101-inspired monophonic synthesis with saw, pulse, sub and noise levels, resonant filter, envelope, and free-running or tempo-synced LFO.</td></tr>
+  <tr><td><code>MONO</code></td><td>Compact three-oscillator monophonic voice with curated oscillator sets, ladder filter, contour, mixer load, feedback, ADSR, and assignable LFO.</td></tr>
+  <tr><td><code>CHORD</code></td><td>Polyphonic wavetable chord engine with 36 chord shapes, eight voicings, optional added note, filtering, and per-step chord selection.</td></tr>
+  <tr><td><code>ISOCORE</code></td><td>Five experimental synthesis cores with two selectable waves, two modulation lanes, and core-specific sound controls and destinations.</td></tr>
+  <tr><td><code>VOCODER</code></td><td>Multiband vocoder using an assigned sample, live microphone, or another track as its exclusive input, with chord carrier, tonal colors, 24/32/48 bands, formant shift, smear, edge, dry blend, envelope, and LFO.</td></tr>
+</tbody></table></div>
+<p>For <code>VOCODER</code>, choose <code>SAMPLE</code>, <code>MIC ON</code>, or <code>TRK01</code>-<code>TRK08</code> with <code>INPUT</code>. The source track stays audible. Selecting the vocoder's own track is silenced to prevent feedback. <code>INPUT GAIN</code> adds up to 24 dB before analysis. Live microphone audio is heard only while vocoder notes are triggered.</p>
+
+<h3 id="effects">Effects</h3>
+<p>Track insert choices include <code>BITCRUSH</code>, <code>DOWNSAMP</code>, <code>TONE</code>, <code>COMP</code>, <code>TREMOLO</code>, <code>COMB</code>, <code>PHASER</code>, and <code>FLANGER</code>. Send 1 provides tape or BPM-synced delay, Send 2 provides <code>CHVERB</code>, and the master slot also offers <code>DUCKER</code> and <code>FFOX</code>. Use <code>L</code> / <code>R</code> in Sound to reach an active insert.</p>
+
+<h2 id="sampler-workflow">Sampler Workflow</h2>
+<p>Sampler tracks use the <code>SP</code> type. The <code>ENG</code> top card selects <code>ONESHOT</code>, <code>BEATSLICER</code>, <code>LOOPER</code>, <code>MELODIC</code>, or <code>GRANULAR</code>. The <code>REC</code> parameter card opens recording or editing.</p>
+
+<h3 id="one-shot-banks">One-shot banks</h3>
+<p>Each <code>ONESHOT</code> track holds up to 64 samples in banks A–D, with 16 slots per bank. A new one-shot track starts at A1. Projects and sampler presets embed occupied slots.</p>
+<ol>
+  <li>Choose <code>SP</code> and <code>ONESHOT</code> and open <code>REC</code>. In the header, use left/right to focus <code>BANK</code> or <code>SLOT</code> and <code>L</code> / <code>R</code> to change it.</li>
+  <li>Press down to import a file, record or edit the waveform. Pick an empty slot for a new sound. Loading or recording assigns it immediately. Moving to another slot keeps pending edits.</li>
+  <li>In Lanes, hold <code>CROSS</code> on a step for <code>ONESHOT SAMPLE</code>. Change banks with <code>L</code> / <code>R</code>, choose a slot on the 4×4 grid and release <code>CROSS</code> to assign it. Press <code>CIRCLE</code> to cancel.</li>
+  <li>Read <code>B3</code> as bank B, slot 3. In Step Automation you can lock <code>BANK</code> and <code>SLOT</code> separately. Unlocked values follow the track defaults.</li>
+</ol>
+
+<h3 id="one-shot-slicing">Slice a one-shot</h3>
+<p><strong>Save a project copy first.</strong> Changing engines clears the per-step bank and slot assignments. Select the track's bank and slot, switch to <code>BEATSLICER</code> and open <code>REC</code>. The selected sample becomes a single full-length slice. An empty slot gives you an empty slicer.</p>
+<p>To restore the original banks, press <code>SQUARE</code> on the Sound top row and choose <code>REVERT ENGINE</code> in Presets. Do this before another engine change, loading a preset or reopening the project. Use your project copy to recover the step assignments.</p>
+
+<h3 id="looper-16-slots">Looper slots</h3>
+<p>Each <code>LOOPER</code> track holds 16 stereo-capable loop slots. The editor keeps <code>SLOT 01..16</code> visible above both empty and occupied slots. Use <code>L</code> / <code>R</code> to focus another slot and immediately see its waveform or <code>EMPTY</code> state, sample size, and available RAM. Imports and recordings are assigned to the focused slot, and projects plus sampler presets embed every occupied slot.</p>
+<p>Hold <code>CROSS</code> on a sequencer trigger to open the 4x4 <code>SLOT TRIGGER</code> grid. Choose and preview any occupied slot, or deliberately select a dimmed empty slot for a silent trigger. <code>SLOT</code> is also available in Step Automation, so every step and pattern can choose a different loop.</p>
+<p>Every slot repeats in full and continuously repitches to follow the transport tempo from its original BPM. Stereo WAV/AIFF imports retain left and right channels. Mono imports and recordings remain centered. The LOOPER filter offers <code>LP12</code>, <code>BP12</code>, <code>HP12</code>, and <code>NOTCH</code> with cutoff, resonance, and tempo-aware LFO. The crop editor lets you correct BPM and shows a duration-derived bar count.</p>
+
+<h3 id="melodic-and-granular">Melodic and Granular Modes</h3>
+<p><code>MELODIC</code> turns a sample into a monophonic playable voice with note, scale, root, cents-based fine tune, ADSR, and the same four-mode filter. Set <code>LOOP START</code>, <code>LOOP END</code>, and <code>XFADE</code> in the crop editor to build a smooth sustain loop. Recognizable pitches in filenames, such as C3, F#, or Ab2, initialize the sample pitch and playable note automatically. Holding <code>CROSS</code> on an empty melodic step previews the selected note without creating a trigger until release.</p>
+<p><code>GRANULAR</code> turns the full sample into a smooth polyphonic grain cloud. <code>POSITION</code>, <code>SPREAD</code>, <code>SIZE</code>, <code>DENSITY</code>, and <code>STRUM</code> shape the cloud. Note, scale, root, chord, voicing, and added-note controls make it playable. Its Mixer adds ADSR, resonant low-pass filtering, drive, and an assignable free-running or tempo-synced LFO. Granular parameters, chord changes, and modulation can be automated, while ties extend a cloud without restarting matching grains.</p>
+
+<h3 id="audio-file-browser">Audio File Browser</h3>
+<p>Sampler import and DJ deck loading share one all-caps audio browser and remember the same current folder. Use D-pad up/down to move and wrap, D-pad left/right to jump to the first or last file, <code>CROSS</code> to open a folder or load audio, <code>SQUARE</code> to move to the parent folder, and <code>CIRCLE</code> to close. Hold <code>TRIANGLE</code> to preview a sampler file. In a deck browser, <code>TRIANGLE</code> ejects that deck while keeping the browser open. An unsaved deck recording asks whether to save or discard it first.</p>
+
+<h3 id="long-files">Preview and import long files</h3>
+<p>In the sampler file browser, hold <code>TRIANGLE</code> to preview a WAV or AIFF file. For files over 15 seconds the header shows the playhead and total duration. Keep holding <code>TRIANGLE</code> and tap <code>L</code> or <code>R</code> to skip back or forward ten seconds.</p>
+<ul>
+  <li>Press <code>CROSS</code> while previewing to import up to 15 seconds from the playhead. The import stops earlier if it reaches the end of the file.</li>
+  <li>Release <code>TRIANGLE</code> to stop. Press <code>CROSS</code> without previewing to take the first 15 seconds. Shorter files always load in full.</li>
+</ul>
+<p>Trim the excerpt in the crop editor. The source file stays intact. To stream a full track, load it in <a href="#dj-mode">DJ Mode</a>.</p>
+
+<h3 id="recording">Recording</h3>
+<p>Focus <code>REC</code> and press <code>CROSS</code>.</p>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Control</th><th>Action</th></tr></thead><tbody>
+  <tr><td><code>DPAD LEFT/RIGHT</code></td><td>Move through source, source option, routing, and record controls.</td></tr>
+  <tr><td><code>CROSS</code> on <code>SOURCE</code></td><td>Open the capture-source list. Use <code>DPAD UP/DOWN</code>, then <code>CROSS</code> to choose or <code>CIRCLE</code> to cancel.</td></tr>
+  <tr><td><code>CROSS</code> on <code>MONITOR</code></td><td>Toggle MIC input monitoring.</td></tr>
+  <tr><td><code>CROSS</code> on <code>SYNC</code></td><td>Cycle RESAMPLE sync through Off, 1 Bar, 2 Bars, 4 Bars, and Manual.</td></tr>
+  <tr><td><code>CROSS</code> on <code>ROUTING</code></td><td>Choose <code>PRE FX</code> or <code>POST FX</code>. Post FX includes send returns and master effects.</td></tr>
+  <tr><td><code>DPAD DOWN</code>, then left/right or stick</td><td>Focus and adjust MIC gain.</td></tr>
+  <tr><td><code>CROSS</code> on <code>ARM</code></td><td>Arm immediate or synchronized capture.</td></tr>
+  <tr><td><code>CROSS</code> while armed or recording</td><td>Disarm or stop recording.</td></tr>
+  <tr><td><code>CIRCLE</code></td><td>Cancel without replacing the current sample.</td></tr>
+  <tr><td><code>START</code></td><td>Play/stop unless the recorder is armed in a state where transport must not be interrupted.</td></tr>
+</tbody></table></div>
+<p>Vita capture expects 48 kHz RAW input. If RAW input is unavailable, the record screen shows the relevant retry status instead of silently using lower-quality voice input.</p>
+
+<h3 id="cropping">Cropping</h3>
+<p>After recording or opening an assigned sample, DS-8 shows a crop editor.</p>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Control</th><th>Action</th></tr></thead><tbody>
+  <tr><td><code>DPAD LEFT/RIGHT</code></td><td>Select a field or marker. Melodic starts with <code>LOOP START</code>, <code>LOOP END</code> and <code>XFADE</code>, followed by <code>IN</code> and <code>OUT</code>.</td></tr>
+  <tr><td>Stick up/down</td><td>Fine-tune the marker in the zoom view or adjust the selected toolbar value.</td></tr>
+  <tr><td>Stick left/right</td><td>Move the marker coarsely in the overview.</td></tr>
+  <tr><td><code>L</code> / <code>R</code></td><td>Change the focused bank or slot on One-shot, or the slot on Looper.</td></tr>
+  <tr><td><code>DPAD DOWN</code></td><td>Enter the action row. Choose Preview, Retake, Cancel or Assign/Next with left/right and press <code>CROSS</code>. Press up to return to editing.</td></tr>
+  <tr><td><code>TRIANGLE</code></td><td>Preview the cropped range. Melodic preview continues through several sustain-loop passes so you can hear the crossfade.</td></tr>
+  <tr><td><code>CROSS</code></td><td>Take the crop. One-shots assign immediately. Beat-slicer advances to slicing.</td></tr>
+  <tr><td><code>SQUARE</code></td><td>Record a replacement take.</td></tr>
+  <tr><td><code>CIRCLE</code></td><td>Discard pending crop changes. One-shot and Looper samples already loaded stay assigned.</td></tr>
+</tbody></table></div>
+
+<h3 id="beat-slicing">Beat Slicing</h3>
+<p>Beat-slicer mode adds a slice stage after cropping.</p>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Area</th><th>Controls</th></tr></thead><tbody>
+  <tr><td>Method</td><td>Use left/right to choose <code>MODE</code>, <code>VALUE</code> or <code>APPLY</code>. Move the stick up/down to change the mode or value, then press <code>CROSS</code> on <code>APPLY</code>.</td></tr>
+  <tr><td>Waveform</td><td>Move the stick up/down between the add cursor and slice cues. Use D-pad left/right for fine movement or stick left/right for larger moves. Press up to return to the method controls.</td></tr>
+  <tr><td>Actions</td><td>Tap <code>L</code> / <code>R</code> to switch between method and waveform. <code>CROSS</code> adds a cue at the add cursor or assigns the sample when a cue is focused. <code>SQUARE</code> deletes a cue, <code>TRIANGLE</code> previews the slice and <code>CIRCLE</code> cancels. Press down for Preview, Retake, Cancel and Assign.</td></tr>
+</tbody></table></div>
+<p>Slice modes are <code>MANUAL</code>, <code>GRID</code>, and <code>TRANSIENT</code>. Grid values are <code>4</code>, <code>8</code>, <code>12</code>, <code>16</code>, <code>24</code>, and <code>32</code>. Transient values are <code>LOW</code>, <code>MID</code>, and <code>HIGH</code>. Cue 1 is fixed at the beginning of the sample.</p>
+
+<h3 id="direct-slice-placement">Direct BEATSLICER Slice Placement</h3>
+<p>Hold <code>CROSS</code> on a step to open the 4×4 <code>SLICE TRIGGER</code> picker.</p>
+<ul>
+  <li>Use <code>DPAD</code> to select and preview a slice.</li>
+  <li>Use <code>L</code> / <code>R</code> to move through additional 16-slice ranges.</li>
+  <li>Release <code>CROSS</code> to assign the slice, or press <code>CIRCLE</code> to cancel.</li>
+  <li>Assignments appear as <code>S01</code>-style labels in the Sequencer and Pattern Navigator and participate in undo/redo.</li>
+</ul>
+
+<h2 id="playlist-and-performance">Playlist and Performance</h2>
+<p>Choose <code>PL</code> in Transport. Press <code>CROSS</code> on the <code>+</code> in the trailing empty row. Pick the row's base pattern with the D-pad, change pages with <code>L</code> / <code>R</code> and confirm with <code>CROSS</code>. New playlists default to <code>LOOP ALL</code>.</p>
+
+<h3 id="playlist-overrides">Pattern overrides by lane</h3>
+<p>Each Audio track and the FX lane can follow the row or use another pattern. On a lane cell, press <code>TRIANGLE</code> or tap the cell. The header shows the base pattern. Choose another pattern and press <code>CROSS</code> to override the lane. Choose the base pattern again to follow the row.</p>
+<p>For example, start a row on a 32-step <code>P01</code> and select a 16-step <code>P02</code> for the bass lane. The bass repeats twice while the drums play <code>P01</code> once. A longer override stops at the row boundary. Choosing another pattern for FX uses its FX automation.</p>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Arranger cell</th><th>Action</th></tr></thead><tbody>
+  <tr><td>Row launch cell</td><td><code>CROSS</code> launches or stops the row.</td></tr>
+  <tr><td>Audio or FX</td><td>Press <code>CROSS</code> to mute or unmute without losing the chosen pattern. The <code>MUTE</code> option in the override picker also remembers the selection.</td></tr>
+  <tr><td><code>CYC</code></td><td>Press <code>CROSS</code> to choose 1–16 cycles or the loop arrow for indefinite repetition.</td></tr>
+  <tr><td>Scene</td><td>Press <code>CROSS</code> and choose an occupied scene or <code>NONE</code>. Its saved transition starts when the row launches.</td></tr>
+  <tr><td>Any populated cell</td><td>Press <code>CIRCLE</code> to insert, duplicate, move or remove a row. For Move, use up/down while the row flashes. Confirm with <code>CROSS</code> or cancel with <code>CIRCLE</code>.</td></tr>
+</tbody></table></div>
+<p>Switching back to Sequencer keeps an enabled Playlist running. The Playlist icon pulses during a scene transition.</p>
+
+<h3 id="xy-performance">XY performance</h3>
+<p>Use the global navigator or <code>R</code> + D-pad shortcuts to move among Playlist Transport, Arranger, and XY performance. Short <code>L/R</code> presses are blocked here because these sections do not have horizontal pages.</p>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Control</th><th>Effect</th></tr></thead><tbody>
+  <tr><td>Left stick</td><td>Move the XY point.</td></tr>
+  <tr><td><code>TRIANGLE</code></td><td>Hold for <code>COMB</code>.</td></tr>
+  <tr><td><code>CROSS</code></td><td>Hold for <code>DLY</code>.</td></tr>
+  <tr><td><code>CIRCLE</code></td><td>Hold for <code>REPEAT</code>.</td></tr>
+  <tr><td><code>SQUARE</code></td><td>Hold for <code>DJ FILTER</code>.</td></tr>
+</tbody></table></div>
+<p>The XY area is performance-only state. It is not saved as the persistent UI section.</p>
+
+<h2 id="dj-mode">DJ Mode</h2>
+<p>Choose <code>DJ</code> in the Transport view switch, use <code>R</code> + D-pad left/right, or choose DJ MODE in the global navigator. DJ Mode combines two long-form audio decks with the DS-8 sequencer. WAV and AIFF tracks stream directly from storage instead of being copied into sampler RAM, so full songs and long recordings can be mixed.</p>
+
+<h3 id="loading-and-preparing-decks">Loading and Preparing Decks</h3>
+<p>Open the eject/load control on Deck A or B and choose a file. The first load analyzes constant BPM, loudness, and overview/detail waveforms, then saves a fingerprinted cache so unchanged files open faster later. Check the estimated BPM and first downbeat in Track Prep before syncing.</p>
+<p>Double-tap a loaded waveform to open <code>TRACK PREP</code>. Drag the waveform under the center playhead. Zoom with <code>L</code> / <code>R</code> or pinch from 1× to 4096×. Use the beat-jump controls to move one beat at a time. <code>TRIANGLE</code> starts or stops preview at the cursor. DS-8 saves tempo and grid edits before switching tracks or closing.</p>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Track Prep control</th><th>Use</th></tr></thead><tbody>
+  <tr><td><code>BPM</code></td><td>Tap <code>CROSS</code> for tap tempo. Use a stick for whole BPM or hold <code>CROSS</code> with left/right for 0.1 BPM adjustments.</td></tr>
+  <tr><td><code>SET START</code></td><td>Set the playback start and beat-zero origin for cue and loop snapping.</td></tr>
+  <tr><td><code>CUE START</code></td><td>Preview from START while held, then stop and return on release.</td></tr>
+  <tr><td>Hot cues 1-4</td><td>Press <code>CROSS</code> on an empty pad to set it at the cursor. Hold an occupied cue to preview it. Press <code>SQUARE</code> to clear it.</td></tr>
+  <tr><td><code>SET END</code></td><td>Save an END marker on the nearest beat. Press <code>SQUARE</code> to clear it.</td></tr>
+  <tr><td><code>END LOOP</code></td><td>Tap <code>CROSS</code> or hold it with left/right to choose 1, 2, 4 or 8 bars. At END this loop replaces any manual loop.</td></tr>
+  <tr><td><code>CUE END</code></td><td>Preview the saved END-to-OUT loop while held without replacing the live performance loop.</td></tr>
+</tbody></table></div>
+<p>START trims the playable beginning and defines the beat grid. END loops fall back from 8 to 4, 2, or 1 bar when the requested length will not fit. If later BPM or START changes make END invalid, its marker remains visible but disarmed until corrected.</p>
+
+<h3 id="deck-performance-controls">Deck Performance Controls</h3>
+<p>Deck A and Deck B use stacked 16-beat moving waveforms with aligned center playheads. Each deck has SYNC, eject/load, play/stop, a momentary CUE gate from START, gain, a bipolar resonant filter, four assignable loop pads, and four hot cues.</p>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Control</th><th>Action</th></tr></thead><tbody>
+  <tr><td><code>SYNC</code></td><td>Match DS-8's performance tempo and align the next launch phase. Playback uses vinyl-style varispeed, so pitch follows tempo.</td></tr>
+  <tr><td>Play</td><td>Tap <code>CROSS</code> to play or pause. <code>SQUARE</code> stops and rewinds. If streaming fails, use <code>PLAY: RETRY</code> to load the track again.</td></tr>
+  <tr><td><code>CUE</code></td><td>Hold <code>CROSS</code> to play from START. Release to stop and return. To keep playing, wait for <code>LATCH</code>, press up and release <code>CROSS</code>. Press down before release to cancel. On touch, slide from <code>CUE</code> to <code>LATCH</code>.</td></tr>
+  <tr><td><code>GAIN</code></td><td>Adjust from 50 to 200 in steps of 10. Tap <code>CROSS</code> to reset to 100.</td></tr>
+  <tr><td><code>FILTER</code></td><td>Move left for low-pass or right for high-pass. Tap <code>CROSS</code> to return to neutral.</td></tr>
+  <tr><td>Right stick left/right</td><td>Nudge a playing deck into alignment. You can also drag its waveform.</td></tr>
+  <tr><td><code>XFADE</code></td><td>Move between the decks. Tap <code>CROSS</code> to open routing.</td></tr>
+</tbody></table></div>
+<p>Use the left stick horizontally or hold <code>CROSS</code> with left/right for precise gain, filter and crossfader adjustments.</p>
+
+<h3 id="dj-loops-and-quantize">Loops and Quantize</h3>
+<p>Each deck has four independently assignable loop pads. The two pads left of XFADE select <code>1/64</code>, <code>1/32</code>, <code>1/16</code>, <code>1/8</code>, or <code>1/4</code> bar. The two pads to the right select <code>1/2</code>, <code>1/1</code>, <code>2/1</code>, <code>4/1</code>, or <code>8/1</code>. Duplicate assignments are allowed. Focus a pad and hold <code>CROSS</code> with D-pad up/down to change its length without moving focus.</p>
+<p>Pressing a loop pad enters at the closest beat. Press the active pad to queue exit, or press another length to keep LOOP IN and queue a replacement. <code>Q:OFF</code> applies immediately, <code>Q:BEAT</code> on the next beat, and <code>Q:BAR</code> on the next START-aligned bar. Pulsing loop markers show pending entry, replacement, or exit.</p>
+
+<h3 id="dj-output-and-recording">Output Routing and Sequencer Recording</h3>
+<p>Press <code>CROSS</code> on <code>XFADE</code> to open <code>DJ ROUTING</code>. Switch pages with <code>L</code> / <code>R</code>, select a row with up/down and change it with left/right. Changes take effect immediately.</p>
+<ul>
+  <li>On <code>AUDIO OUTPUT</code>, choose <code>INTERNAL MIX</code> to set <code>MAIN OUT</code> and <code>CUE OUT</code>. <code>EXTERNAL MIXER</code> sends the decks and sequencer to separate outputs and bypasses the crossfader while retaining its assignments.</li>
+  <li>On <code>XFADE ASSIGN</code>, set each source to <code>XF A</code>, <code>XF B</code>, <code>THRU</code> or <code>OFF</code>. Set <code>SEQUENCER BUS</code> to <code>CUE</code> for cue-only monitoring. The deck's <code>CUE</code> button starts playback from START and can be heard in the main mix.</li>
+</ul>
+<p>With a <a href="#usb-host-mode">USB interface</a>, try <code>USB 1/2</code> for Main and <code>USB 3/4</code> for Cue. On a stereo interface choose <code>VITA L/R</code> for Cue. <code>VITA FALLBACK</code> means a requested USB output is unavailable. <strong>SHARED means the cue is audible on the same output as another source.</strong> Check both outputs before performing.</p>
+<p>Double-tap an empty waveform to open <code>RESAMPLE</code>. Choose 1, 2, 4 or 8 bars with left/right and press <code>CROSS</code> to arm. Start the sequencer with <code>START</code> if needed. Recording begins at a bar boundary and includes sequencer effects. DS-8 analyzes the result and loads it into the deck. Save the recording when prompted before replacing it, ejecting or quitting.</p>
+
+<h3 id="dj-midi-mapping">DJ MIDI Mapping</h3>
+<ol>
+  <li>Connect the controller. For a direct connection use <a href="#usb-modes">Connect USB Interface</a>. Open <strong>Settings → DJ MIDI Mapping</strong>.</li>
+  <li>Choose <strong>Presets → Load Preset</strong>. Factory mappings include KAOSS DJ and Pioneer DDJ-SB, DDJ-SB2 and DDJ-SB3. Check for <code>CONNECTED</code> under <code>CONTROLLER INPUT</code>. A factory mapping alone cannot guarantee USB compatibility.</li>
+  <li>Choose <code>SAVE AS</code> to edit a copy or <code>CREATE NEW</code> to start fresh. Use left/right on <code>CONTROLLER INPUT</code> to select your port.</li>
+  <li>For MIDI Learn, focus a target and press <code>CROSS</code>. Move a CC knob or fader for a continuous control. Send a note or CC for a button. DS-8 saves the assignment automatically. Press <code>CIRCLE</code> to cancel learning or <code>SQUARE</code> to clear the assignment.</li>
+  <li>Return to DJ Mode. If a knob or fader seems inactive, move it through the displayed value to take control without a jump. Hold the mapped <code>CUE</code> and press the same deck's <code>PLAY</code> to latch playback.</li>
+</ol>
+
+<h3 id="dj-session-and-clock">DJ Session, DJFX, and Clock</h3>
+<p>Use global navigation to move among DJ Transport, Decks, and the four-corner DJFX surface. DJFX processes the combined deck and sequencer mix. Deck files, cues, loops, gain, filters, SYNC, crossfader, quantize, BPM, routing, and DJFX are stored in the independent last DJ session and reopen prepared but stopped.</p>
+<p>Loading or creating a song project resets only the sequencer layer. Live decks and DJFX continue without an audio gap, and the new sequencer waits for an explicit Play before joining the current phase. Ableton Link or incoming MIDI clock remains authoritative when enabled. Otherwise the first audible local source establishes tempo and phase.</p>
+<p>If a deck shows <code>RELINK</code>, choose <code>LOAD</code> and locate the missing file. The DJ session is stored separately from <code>.ds8p</code> projects in <code>LAST DJ SESSION.ds8d</code>.</p>
+
+<h2 id="fast-workflows">Fast Workflows</h2>
+
+<h3 id="make-a-basic-beat">Make a Basic Beat</h3>
+<ol>
+  <li>Enter <code>Sequencer</code>.</li>
+  <li>Use <code>DPAD</code> to choose a track and step.</li>
+  <li>Release <code>CROSS</code> to toggle steps on.</li>
+  <li>Press <code>START</code> to listen.</li>
+  <li>Press <code>SQUARE</code> for mute/solo options, or <code>TRIANGLE</code> on a step for automation.</li>
+</ol>
+
+<h3 id="change-a-sound">Change a Sound</h3>
+<ol>
+  <li>Open <code>Sound</code>.</li>
+  <li>Use the top row to choose track <code>TYPE</code>, <code>ENG</code>, and <code>FX</code>.</li>
+  <li>Move into the parameter grid.</li>
+  <li>Use stick left/right to edit values.</li>
+  <li>Hold <code>CROSS</code> and press left/right for fine edits.</li>
+  <li>Tap <code>L</code> or <code>R</code> to reach insert FX, MIDI FX or Mixer when available.</li>
+</ol>
+
+<h3 id="save-a-project">Save a Project</h3>
+<ol>
+  <li>Hold <code>R</code> until global navigation opens.</li>
+  <li>Move to the Toolbox and highlight <code>SAVE</code>.</li>
+  <li>Release <code>R</code>.</li>
+  <li>If the project is unnamed, enter a name and press <code>START</code>.</li>
+</ol>
+
+<h3 id="record-a-sample">Record a Sample</h3>
+<ol>
+  <li>Set a track to <code>SP</code>.</li>
+  <li>Choose <code>ONESHOT</code>, <code>BEATSLICER</code>, <code>LOOPER</code>, <code>MELODIC</code>, or <code>GRANULAR</code> with the <code>ENG</code> card.</li>
+  <li>Focus <code>REC</code> and press <code>CROSS</code>.</li>
+  <li>Pick MIC, RESAMPLE, or imported audio where available.</li>
+  <li>Record, crop, preview, then assign.</li>
+  <li>For beat-slicer, set slice cues. For granular, shape position, spread, size, density, and strum before assigning.</li>
+</ol>
+
+<h2 id="quick-reference">Quick Reference</h2>
+<div class="manual-table-wrap"><table>
+  <thead><tr><th>Goal</th><th>Controls</th></tr></thead><tbody>
+  <tr><td>Play/stop</td><td><code>START</code></td></tr>
+  <tr><td>Open full global navigation</td><td>Hold <code>R</code> for half a second</td></tr>
+  <tr><td>Change top-level page immediately</td><td><code>R</code> + D-pad left/right</td></tr>
+  <tr><td>Move one section immediately</td><td><code>R</code> + D-pad up/down</td></tr>
+  <tr><td>Open settings</td><td>Short <code>SELECT</code></td></tr>
+  <tr><td>Change a pattern window or Sound tab</td><td>Tap <code>L</code> / <code>R</code> in Lanes or Sound</td></tr>
+  <tr><td>Switch between Audio and MIDI</td><td>Hold <code>L</code> and press left for Audio or right for MIDI in Lanes</td></tr>
+  <tr><td>Select an Automation or ARP step</td><td>Tap <code>L</code> / <code>R</code> in the editor</td></tr>
+  <tr><td>Change Audio Automation tabs</td><td>Hold <code>SELECT</code> and press <code>L</code> / <code>R</code> or <code>DPAD LEFT/RIGHT</code></td></tr>
+  <tr><td>Change MIDI Automation tabs</td><td>Use left/right on the tab header</td></tr>
+  <tr><td>Change ARP length</td><td>In ARP Pattern, hold <code>SELECT</code> and press <code>L</code> / <code>R</code> or <code>DPAD LEFT/RIGHT</code></td></tr>
+  <tr><td>Enter focused section</td><td><code>CROSS</code></td></tr>
+  <tr><td>Back/cancel</td><td><code>CIRCLE</code></td></tr>
+  <tr><td>Toggle sequencer step</td><td>Release <code>CROSS</code> on a step</td></tr>
+  <tr><td>Open step automation</td><td><code>TRIANGLE</code> on a sequencer step</td></tr>
+  <tr><td>Track mute/solo actions</td><td><code>SQUARE</code> in sequencer</td></tr>
+  <tr><td>Lane copy/clear actions</td><td><code>CIRCLE</code> in sequencer</td></tr>
+  <tr><td>Open Pattern Navigator</td><td>Hold <code>L</code> + <code>R</code> in sequencer</td></tr>
+  <tr><td>Shape a Phrase</td><td><code>TRIANGLE</code> on a monophonic synth step → Generate</td></tr>
+  <tr><td>Lock a snapshot</td><td><code>TRIANGLE</code> on an Audio step → Synth → Snapshot and Morph</td></tr>
+  <tr><td>Assign a one-shot</td><td>Hold <code>CROSS</code> on a step, choose a bank with <code>L</code> / <code>R</code> and a slot with the D-pad, then release <code>CROSS</code></td></tr>
+  <tr><td>Import from the playhead</td><td>Hold <code>TRIANGLE</code> in the sampler browser, skip with <code>L</code> / <code>R</code> and press <code>CROSS</code></td></tr>
+  <tr><td>Assign a BEATSLICER slice</td><td>Hold <code>CROSS</code> on a step, choose a slice, then release <code>CROSS</code></td></tr>
+  <tr><td>Edit parameter value</td><td>Stick left/right</td></tr>
+  <tr><td>Fine adjustment</td><td>Hold <code>CROSS</code> and press <code>DPAD LEFT/RIGHT</code></td></tr>
+  <tr><td>Real-time automation</td><td><code>TRIANGLE</code> on an automatable Sound parameter</td></tr>
+  <tr><td>Override a Playlist lane</td><td><code>TRIANGLE</code> on an Audio or FX cell. <code>CROSS</code> on the cell toggles mute</td></tr>
+  <tr><td>Quick save</td><td>Hold <code>R</code> → Toolbox → <code>SAVE</code> → release <code>R</code></td></tr>
+  <tr><td>Save/load project</td><td>Hold <code>R</code> → Toolbox → <code>PROJECTS</code> → release <code>R</code></td></tr>
+  <tr><td>Open presets</td><td><code>SQUARE</code> from the top row of Sound</td></tr>
+  <tr><td>Record or edit sample</td><td><code>CROSS</code> on sampler <code>REC</code></td></tr>
+  <tr><td>Open DJ Mode</td><td><code>R</code> + D-pad right, or hold <code>R</code> and choose <code>DJ MODE</code></td></tr>
+  <tr><td>Open Track Prep</td><td>Double-tap a loaded deck waveform</td></tr>
+  <tr><td>Change a DJ loop length</td><td>Hold <code>CROSS</code> on a loop pad and press up/down</td></tr>
+  <tr><td>Nudge a deck</td><td>Move the right stick left/right</td></tr>
+  <tr><td>Map a DJ controller</td><td><code>SELECT</code> → DJ MIDI Mapping</td></tr>
+  <tr><td>Record sequencer to a deck</td><td>Double-tap an empty deck</td></tr>
+</tbody></table></div>
+{% endraw %}
+{% endblock %}

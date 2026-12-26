@@ -5,6 +5,7 @@
 declare module "@11ty/eleventy" {
   export interface EleventyOptions {
     runMode?: "build" | "serve" | "watch";
+    dryRun?: boolean;
     quietMode?: boolean;
     /** "cli" freezes constructor input/output against config-file overrides. */
     source?: "cli" | "script";

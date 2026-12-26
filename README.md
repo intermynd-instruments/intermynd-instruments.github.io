@@ -52,7 +52,7 @@ src/
   _includes/
     layouts/        base.njk (page chrome), manual.njk (manual page layout)
     partials/       head, nav, footers, scripts, beacon, page-specific scripts
-  manuals/          one .njk per manual version + latest.njk, permalinks preserve old URLs
+  manuals/          one .njk per version, with the newest also rendering the latest URL
   index.njk         homepage
   ds8.njk           DS-8 product page
   css/intermynd.css Tailwind entry point and shared styles
@@ -88,11 +88,12 @@ npm run dev
 
 ## Adding a manual version
 
-1. Add the version to `src/_data/manuals.json` (shown oldest-first; the selector renders the list).
-2. Create `src/manuals/vX.Y.njk` with front matter (title, description, TOC, footer note, permalink
-   `/ds8-manual-vX.Y.html`) and the manual body inside `{% raw %}...{% endraw %}` so Nunjucks leaves
-   article markup alone.
-3. Optionally point `src/manuals/latest.njk` at the new version.
+1. Prepend the release to `src/_data/manuals.json`. The version selector lists the newest first.
+2. Copy the current manual to `src/manuals/vX.Y.njk`. Set the new template's `editions` to
+   `["X.Y", "latest"]` and remove `"latest"` from the previous template's `editions` array. Eleventy
+   renders the same article at `/ds8-manual-vX.Y.html` and `/ds8/manual.html`.
+3. Update the title, descriptions, cover, contents, footer and article. Keep the article inside
+   `{% raw %}...{% endraw %}` so Nunjucks leaves the markup alone.
 
 `src/manuals/manuals.11tydata.js` supplies the shared nav/footer/CTA front matter and the computed
 `displayVersion`.

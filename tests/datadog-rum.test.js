@@ -165,6 +165,8 @@ describe("Datadog RUM production config guard", () => {
 
         const eleventy = new Eleventy(inputCopy, outputDir, {
           runMode: "build",
+          // The expected render failure can leave asset copies racing the cleanup below.
+          dryRun: true,
           quietMode: true,
           source: "cli",
         });

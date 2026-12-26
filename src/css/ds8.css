@@ -204,6 +204,13 @@
   max-width: 72ch;
 }
 
+.manual-article a[href^="#"],
+.manual-release-summary a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
 .manual-article ul,
 .manual-article ol {
   margin: 0 0 1.5rem;
@@ -422,7 +429,6 @@
 
 .manual-table-wrap table {
   width: 100%;
-  min-width: 42rem;
   border-collapse: collapse;
 }
 
@@ -452,7 +458,6 @@
 @media (max-width: 640px) {
 
   .manual-table-wrap table {
-    min-width: 0;
     table-layout: fixed;
   }
 
